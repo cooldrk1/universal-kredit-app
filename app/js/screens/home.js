@@ -1,15 +1,23 @@
 App.screen('home', {
   render: st => `
-    ${header('Ваша история успеха начинается здесь', 'Добрый день, ' + Data.user.name)}
+    ${header('Ваша история успеха начинается здесь', (Data.user.loggedIn ? 'Добрый день, ' + Data.user.name : 'Добрый день!') +
+      ` <span style="float:right;cursor:pointer" onclick="App.go('notifications')">🔔 ${Data.notifications.filter(n => n.unread).length}</span>`)}
     <div class="body">
       ${amountCard(st)}
       <button class="btn orange" onclick="App.go('apply')">Получить кредит →</button>
+      <div class="quick">
+        <div onclick="App.go('calc')"><b>🧮</b>Калькулятор</div><div onclick="App.go('pay')"><b>💳</b>Погасить</div>
+        <div onclick="App.go('branches')"><b>📍</b>Филиалы</div><div onclick="App.go('support')"><b>💬</b>Поддержка</div>
+      </div>
+      ${Store.last() ? `<div class="card row" style="cursor:pointer" onclick="App.go('status')"><div><b>Заявка ${Store.last().id}</b>
+        <div class="muted">${Store.last().product} · ${som(Store.last().amount)}</div></div>
+        <span class="badge ${STATUS[Store.last().status].cls}">${STATUS[Store.last().status].label}</span></div>` : ''}
       <div class="card pay" style="margin-top:12px">
         <div class="row"><div><div class="muted">Платёж до ${Data.loans[0].date}</div><b style="font-size:20px">${som(Data.loans[0].next)}</b></div>
-        <span class="badge" onclick="App.go('loans')">Оплатить</span></div>
+        <span class="badge" style="cursor:pointer" onclick="pay.loan=0; App.go('pay')">Оплатить</span></div>
       </div>
-      <h3>Продукты</h3>
-      ${Data.products.map(p => `<div class="card row"><div><b>${p.name}</b><div class="muted">до ${som(p.max)} · до ${p.months} мес.</div></div>
+      <div class="row"><h3>Продукты</h3><a class="muted" style="cursor:pointer" onclick="App.go('products')">Все →</a></div>
+      ${Data.products.slice(0, 3).map(p => `<div class="card row" style="cursor:pointer" onclick="App.state.product='${p.id}'; App.go('product')"><div><b>${p.name}</b><div class="muted">до ${som(p.max)} · до ${p.months} мес.</div></div>
         <b style="color:var(--orange2)">${p.rate}%</b></div>`).join('')}
     </div>`,
 });

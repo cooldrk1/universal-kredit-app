@@ -25,3 +25,13 @@ input,select{width:100%;padding:12px;border:1px solid #dde3ec;border-radius:12px
 #tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
 #tabbar button{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;padding:6px 12px;border-radius:12px}
 #tabbar button.on{background:var(--blue);color:#fff}
+/* Новые элементы */
+.item{cursor:pointer;border-bottom:1px solid #eef1f5;padding:12px 0}.item:last-child{border:0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px;margin:12px 0}
+.quick div{cursor:pointer}.quick b{display:block;background:#fff;border-radius:14px;padding:12px 0;font-size:20px;margin-bottom:4px;box-shadow:0 4px 14px rgba(15,63,134,.07)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 2px;text-align:right;border-bottom:1px solid #eef1f5}td:first-child,th:first-child{text-align:left}
+.pin{display:flex;gap:10px;justify-content:center;margin:14px 0}.pin i{width:14px;height:14px;border-radius:50%;border:2px solid var(--orange2)}.pin i.f{background:var(--orange2)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{border:0;background:#fff;border-radius:14px;padding:16px;font-size:22px;cursor:pointer}
+.radio{border:1px solid #dde3ec;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}.radio.on{border-color:var(--orange2);background:#fff8ee}
+.unread b::after{content:' ●';color:var(--orange2);font-size:10px}
+details{border-bottom:1px solid #eef1f5;padding:10px 0}summary{cursor:pointer}

@@ -1,4 +1,5 @@
 App.screen('calc', {
+  tab: 'home',
   render: st => {
     const p = product(st.product);
     const m = monthly(st.amount, p.rate, st.months);
@@ -14,6 +15,7 @@ App.screen('calc', {
         <div class="row"><span class="muted">Переплата</span><span>${som(m * st.months - st.amount)}</span></div>
         <div class="row"><span class="muted">Всего к возврату</span><span>${som(m * st.months)}</span></div>
       </div>
+      <button class="btn ghost" onclick="App.go('schedule')">📋 График платежей</button>
       <button class="btn" onclick="App.go('apply')">Подать заявку</button>
     </div>`;
   },

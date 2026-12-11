@@ -3,7 +3,7 @@
 const App = {
   screens: {},
   state: { amount: 150000, months: 12, product: 'consumer' },
-  tabs: [['home', 'Главная'], ['calc', 'Калькулятор'], ['loans', 'Кредиты'], ['status', 'Заявка']],
+  tabs: [['home', 'Главная'], ['loans', 'Кредиты'], ['branches', 'Филиалы'], ['profile', 'Профиль']],
 
   screen(name, def) { this.screens[name] = def; },
 
@@ -13,6 +13,7 @@ const App = {
     if (s.mounted) s.mounted(this.state);
     this.current = name;
     this.renderTabs(s.tab || name);
+    document.getElementById('tabbar').style.display = s.noTabs ? 'none' : 'flex';
     window.scrollTo(0, 0);
   },
 
@@ -23,7 +24,7 @@ const App = {
       .map(([id, label]) => `<button class="${id === active ? 'on' : ''}" onclick="App.go('${id}')">${label}</button>`).join('');
   },
 
-  start(name) { this.go(name); },
+  start(name) { this.go(Data.user.loggedIn ? name : 'login'); },
 };
 
 // Хелперы
@@ -54,3 +55,19 @@ function amountCard(st, terms = [6, 12, 24, 36, 48]) {
       onclick="App.state.months=${t}; App.refresh()">${t}</span>`).join('')}</div>
   </div>`;
 }
+
+// График платежей (аннуитет): [{n, main, pct, left}]
+function schedule(amount, ratePct, months) {
+  const r = ratePct / 100 / 12, m = monthly(amount, ratePct, months), rows = [];
+  let left = amount;
+  for (let n = 1; n <= months; n++) {
+    const pct = left * r, main = m - pct;
+    left = Math.max(0, left - main);
+    rows.push({ n, main, pct, left });
+  }
+  return rows;
+}
+
+// Строка-ссылка в списке (иконка, текст, переход)
+const listItem = (icon, text, onclick, right = '›') =>
+  `<div class="row item" onclick="${onclick}"><span>${icon} ${text}</span><span class="muted">${right}</span></div>`;
