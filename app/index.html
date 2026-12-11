@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Универсал Кредит — прототип</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="phone">
+  <main id="screen"></main>
+  <nav id="tabbar"></nav>
+</div>
+<!-- Порядок важен: данные → общий код → экраны → запуск -->
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/screens/home.js"></script>
+<script src="js/screens/calc.js"></script>
+<script src="js/screens/apply.js"></script>
+<script src="js/screens/status.js"></script>
+<script src="js/screens/loans.js"></script>
+<script>App.start('home');</script>
+</body>
+</html>
