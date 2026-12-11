@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Универсал Кредит — все экраны (вариант B)</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E3F7E;--navy2:#0A2D5C;--blue:#2A78C8;--orange:#F07A0C;--amber:#F9B21B;--bg:#F4F7FB;--text:#1B2434;--muted:#6B7689;--line:#E4EAF2;--soft:#FFF4E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,Arial,sans-serif;background:#E8EDF4;color:var(--text);padding:30px 28px}
+h1.t{font:800 24px Montserrat;color:var(--navy);margin:0 0 4px 6px}
+p.t{color:var(--muted);font-size:14px;margin:0 0 20px 6px}
+.row{display:flex;gap:28px;margin-bottom:34px}
+.cap{font:600 13px Montserrat;color:var(--muted);margin:0 0 8px 6px}
+.phone{width:360px;height:760px;border-radius:44px;background:#0d0f14;padding:9px;box-shadow:0 20px 44px rgba(14,63,126,.2)}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:var(--bg);display:flex;flex-direction:column}
+.status{height:32px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:500 13px Roboto;flex-shrink:0;color:#fff;position:relative;z-index:2}
+.status svg{height:11px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+/* шапка-баннер */
+.hdr{position:relative;background:linear-gradient(165deg,#FBC02D 0%,#F59A12 45%,#EF6C0A 100%);color:#fff;overflow:hidden;flex-shrink:0}
+.hdr:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-80px;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}
+.hdr:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;left:-70px;bottom:-90px;border:28px solid rgba(255,255,255,.08)}
+.hdr .in{position:relative;z-index:1;padding:2px 20px 22px}
+.hdr.big .in{padding-bottom:64px}
+.hdr.round{border-radius:0 0 30px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 0}
+.logo{display:flex;align-items:center;gap:8px}
+.mark{width:32px;height:34px;border-radius:8px 8px 16px 16px;background:linear-gradient(90deg,#FFD25A,#F7A21A 50%,#3D86D6 50%,#0E3F7E);box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.wm{font:700 14px/1.02 'Roboto Condensed';text-transform:uppercase;letter-spacing:.2px}
+.ib{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;position:relative}
+.ib .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--navy);border:2px solid #F8A818}
+.hello{font-size:13px;opacity:.92;margin-top:16px}
+.hdr h2{font:800 24px/1.15 Montserrat;margin:4px 0 0;letter-spacing:-.2px}
+.back{display:flex;align-items:center;gap:10px;margin-top:6px}
+.back .ib{width:36px;height:36px}
+.back b{font:700 17px Montserrat}
+.steps{display:flex;gap:6px;margin-top:16px}
+.steps span{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
+.steps .on{background:#fff}
+.stepname{font-size:12px;opacity:.9;margin-top:8px;display:flex;justify-content:space-between}
+.body{flex:1;overflow:hidden;padding:0 18px;position:relative}
+.float{margin:-48px 18px 0;position:relative;z-index:3}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(14,63,126,.08);margin-bottom:12px}
+.lbl{font-size:12px;color:var(--muted);margin-bottom:6px}
+.h3{font:700 15px Montserrat;color:var(--navy);margin:16px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.h3 a{font:500 12px Roboto;color:var(--orange)}
+.amount{display:flex;align-items:center;justify-content:space-between}
+.amount .v{font:800 27px Montserrat;color:var(--navy)}
+.amount .v span{font-size:16px;font-weight:700;color:var(--muted)}
+.pm{width:34px;height:34px;border-radius:11px;background:var(--bg);display:grid;place-items:center;color:var(--navy);font:700 18px Montserrat}
+.slider{height:6px;border-radius:3px;background:var(--line);position:relative;margin:16px 2px 8px}
+.slider i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--orange))}
+.slider b{position:absolute;top:-9px;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--orange);box-shadow:0 3px 8px rgba(240,122,12,.35)}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:16px;padding:15px;font:700 15px Montserrat;color:#fff;background:var(--navy);box-shadow:0 8px 18px rgba(14,63,126,.25)}
+.btn.or{background:linear-gradient(90deg,var(--amber),var(--orange));box-shadow:0 8px 18px rgba(240,122,12,.3)}
+.btn.lt{background:#fff;color:var(--navy);box-shadow:none;border:1.5px solid var(--line)}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.qa div{text-align:center;font-size:11px;color:var(--text)}
+.qa i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:17px;background:#fff;color:var(--navy);box-shadow:0 4px 12px rgba(14,63,126,.07)}
+.pay{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:20px;padding:14px 16px;margin-top:14px;position:relative;overflow:hidden}
+.pay:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(249,178,27,.18)}
+.pay small{display:block;color:#A9BEDF;font-size:11.5px}
+.pay b{font:800 18px Montserrat}
+.pay .go{margin-left:auto;background:var(--amber);color:var(--navy2);padding:8px 12px;border-radius:12px;font:700 12px Montserrat;position:relative;z-index:1}
+.prods{display:flex;flex-direction:column;gap:8px}
+.prod{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:11px 12px;box-shadow:0 4px 12px rgba(14,63,126,.05)}
+.prod .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center}
+.prod b{display:block;font:700 13.5px Montserrat;color:var(--navy)}
+.prod small{font-size:11.5px;color:var(--muted)}
+.prod .rt{margin-left:auto;text-align:right;font-size:11px;color:var(--muted)}
+.prod .rt b{font:700 13px Montserrat;color:var(--orange)}
+.nav{height:66px;background:#fff;margin:0 12px 12px;border-radius:22px;box-shadow:0 6px 22px rgba(14,63,126,.14);display:flex;justify-content:space-around;align-items:center;flex-shrink:0;font-size:10px;color:#9AA4B5;position:relative;z-index:4}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav .on{background:var(--navy);color:#fff;border-radius:15px;padding:7px 12px;flex-direction:row;gap:6px;font:600 11px Montserrat}
+.nav .fab{width:50px;height:50px;border-radius:17px;background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;display:grid;place-items:center;margin-top:-26px;box-shadow:0 8px 16px rgba(240,122,12,.4)}
+.chips{display:flex;gap:7px;margin:2px 0 4px}
+.chips span{flex:1;text-align:center;padding:9px 0;border-radius:12px;background:var(--bg);font-size:13px;color:var(--text)}
+.chips .on{background:var(--navy);color:#fff;font-weight:500}
+.sel{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;font-size:14px;background:#fff}
+.sel .ic{width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--orange);display:grid;place-items:center}
+.sel .ch{margin-left:auto;color:var(--muted)}
+.sum{background:linear-gradient(135deg,var(--navy),#14569F);color:#fff;border-radius:20px;padding:16px;margin:12px 0}
+.sum .r{display:flex;justify-content:space-between;font-size:12.5px;color:#B8CBE6;padding:3px 0}
+.sum .r b{color:#fff;font-weight:500}
+.sum .m{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;margin-bottom:8px}
+.sum .m b{font:800 24px Montserrat;color:#fff}
+.note{font-size:10.5px;color:var(--muted);text-align:center;margin-top:8px}
+.fld{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:18px 12px 8px 44px;font-size:14px;margin-bottom:9px;background:#fff}
+.fld label{position:absolute;left:44px;top:6px;font-size:10.5px;color:var(--muted)}
+.fld svg{position:absolute;left:12px;top:14px;width:20px;height:20px;color:var(--navy);opacity:.75}
+.fld.ph{color:#A6B0C0}
+.fld.focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(240,122,12,.12)}
+.fld.focus label{color:var(--orange)}
+.seg{display:flex;background:var(--bg);border-radius:13px;padding:4px;margin-bottom:9px}
+.seg span{flex:1;text-align:center;padding:8px 0;border-radius:10px;font-size:12.5px;color:var(--muted)}
+.seg .on{background:#fff;color:var(--navy);font-weight:500;box-shadow:0 2px 6px rgba(14,63,126,.1)}
+.upl{display:flex;gap:8px;margin-bottom:10px}
+.upl div{flex:1;border:1.5px dashed #BFCADB;border-radius:14px;padding:10px;text-align:center;font-size:11.5px;color:var(--navy);background:#fff}
+.upl div.ok{border:1.5px solid #BFE6CC;background:#F2FBF5;color:#1E7F45}
+.upl svg{display:block;margin:0 auto 4px}
+.chk{display:flex;gap:9px;font-size:11.5px;color:var(--muted);line-height:1.35;margin-bottom:12px}
+.chk i{flex-shrink:0;width:20px;height:20px;border-radius:6px;background:var(--orange);color:#fff;display:grid;place-items:center}
+.rv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rv:last-child{border:0}
+.rv span{color:var(--muted)}.rv b{font-weight:500;color:var(--navy);text-align:right}
+.otp{display:flex;gap:10px;justify-content:center;margin:12px 0 6px}
+.otp span{width:46px;height:54px;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font:700 22px Montserrat;color:var(--navy)}
+.otp .cur{border-color:var(--orange);box-shadow:0 0 0 4px rgba(240,122,12,.12)}
+.succ{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;position:relative}
+.badge{width:116px;height:116px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--orange));display:grid;place-items:center;color:#fff;box-shadow:0 0 0 14px rgba(249,178,27,.18),0 0 0 30px rgba(249,178,27,.08),0 16px 30px rgba(240,122,12,.35)}
+.succ h2{font:800 22px Montserrat;color:var(--navy);margin:42px 0 8px}
+.succ p{color:var(--muted);font-size:14px;line-height:1.45}
+.tag{display:inline-flex;gap:6px;align-items:center;background:var(--soft);color:var(--orange);border-radius:12px;padding:7px 12px;font:600 12px Montserrat;margin-top:16px}
+.tl{position:relative;padding-left:30px;margin-top:4px}
+.tl div{position:relative;padding:0 0 15px}
+.tl div:before{content:"";position:absolute;left:-30px;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #CDD6E3;box-sizing:border-box}
+.tl div:after{content:"";position:absolute;left:-21px;top:22px;bottom:2px;width:2px;background:#DDE4EE}
+.tl div:last-child:after{display:none}
+.tl .done:before{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--navy)}
+.tl .done:after{background:var(--navy)}
+.tl .now:before{border:6px solid var(--orange);box-shadow:0 0 0 5px rgba(240,122,12,.15)}
+.tl b{display:block;font:600 13.5px Montserrat;color:var(--navy)}
+.tl small{font-size:12px;color:var(--muted)}
+.tl .off b{color:#9AA4B5;font-weight:600}
+.agent{display:flex;gap:11px;align-items:center}
+.ava{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#FFD9A8,#F7A54A);display:grid;place-items:center;font:700 15px Montserrat;color:#fff}
+.call{margin-left:auto;width:40px;height:40px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:12px;font:600 11.5px Montserrat;background:rgba(255,255,255,.95);color:var(--orange)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.palette{display:flex;gap:10px;margin:0 0 24px 6px;align-items:center;font-size:12px;color:var(--muted)}
+.palette span{width:26px;height:26px;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:4px}
+
+body{padding:30px 28px 10px}
+section{margin-bottom:26px}
+section h2.sec{font:800 20px Montserrat;color:var(--navy);margin:0 0 4px 6px}
+section p.sec{color:var(--muted);font-size:13.5px;margin:0 0 16px 6px}
+.row{flex-wrap:nowrap}
+.cap b{color:var(--orange)}
+.status.dk{color:var(--text)}
+.hdr.tab .in{padding-bottom:18px}
+.hdr.tab h2{font-size:21px;margin-top:10px}
+.hdr .sub{font-size:12.5px;opacity:.92;margin-top:4px}
+.scroll{flex:1;overflow:hidden;padding:12px 18px 0}
+.tabs{display:flex;gap:6px;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:0 3px 10px rgba(14,63,126,.06)}
+.tabs span{flex:1;text-align:center;padding:8px 0;border-radius:11px;font-size:12.5px;color:var(--muted)}
+.tabs .on{background:var(--navy);color:#fff;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:11.5px}
+table.t th{font:600 10.5px Roboto;color:var(--muted);text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{text-align:right;padding:7px 3px;border-bottom:1px solid var(--line);color:var(--text)}
+table.t tr.paid td{color:#1E7F45}
+table.t tr.late td{color:#D13B3B}
+table.t tr.next td{background:var(--soft);font-weight:500}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}.kv span{color:var(--muted)}.kv b{font-weight:500;color:var(--navy);text-align:right}
+.li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:0 4px 12px rgba(14,63,126,.06)}
+.li .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;background:var(--soft);color:var(--orange)}
+.li b{display:block;font:700 13px Montserrat;color:var(--navy)}
+.li small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+.li .end{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);flex-shrink:0}
+.li .end b{color:var(--orange)}
+.li .chev{margin-left:auto;color:#B3BDCC}
+.badge2{display:inline-block;padding:3px 8px;border-radius:8px;font:600 10.5px Montserrat}
+.b-ok{background:#E6F6EC;color:#1E7F45}.b-late{background:#FDE8E8;color:#C62E2E}.b-wait{background:#FFF1E0;color:#E06A00}.b-gray{background:#EEF1F5;color:#6B7689}.b-blue{background:#E6EFFA;color:#0E3F7E}
+.prog{height:7px;border-radius:4px;background:var(--line);margin:9px 0 5px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--orange))}
+.warn{display:flex;gap:9px;background:#FFF6E9;border:1px solid #FFD9A8;border-radius:14px;padding:10px 12px;font-size:11.5px;color:#8A4B00;line-height:1.35;margin-bottom:10px}
+.warn.red{background:#FDEDED;border-color:#F6C1C1;color:#9B2323}
+.warn.blue{background:#EEF4FB;border-color:#CFE0F4;color:#0E3F7E}
+.map{height:200px;border-radius:20px;position:relative;overflow:hidden;background:#E9EFE6;margin-bottom:12px;box-shadow:0 4px 12px rgba(14,63,126,.08)}
+.map:before{content:"";position:absolute;inset:0;background:
+ linear-gradient(28deg,transparent 46%,#fff 46%,#fff 50%,transparent 50%),
+ linear-gradient(-62deg,transparent 30%,#fff 30%,#fff 33%,transparent 33%),
+ linear-gradient(90deg,transparent 70%,#fff 70%,#fff 72%,transparent 72%),
+ linear-gradient(0deg,transparent 58%,#fff 58%,#fff 60.5%,transparent 60.5%)}
+.map .lake{position:absolute;right:-30px;top:20px;width:150px;height:70px;border-radius:50%;background:#BFDDF2}
+.map .pin{position:absolute;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--orange);box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.map .pin:after{content:"";position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:50%;background:#fff}
+.map .pin.nv{background:var(--navy)}
+.map .me{position:absolute;width:16px;height:16px;border-radius:50%;background:#2A78C8;border:3px solid #fff;box-shadow:0 0 0 8px rgba(42,120,200,.2)}
+.filter{display:flex;gap:6px;margin-bottom:10px;flex-wrap:nowrap}
+.filter span{padding:7px 11px;border-radius:11px;background:#fff;font-size:11.5px;color:var(--text);white-space:nowrap;box-shadow:0 2px 6px rgba(14,63,126,.05)}
+.filter .on{background:var(--navy);color:#fff}
+.mini{display:flex;gap:8px;margin-top:9px}
+.mini span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 0;border-radius:11px;font:600 11.5px Montserrat;background:var(--bg);color:var(--navy)}
+.mini span.p{background:var(--navy);color:#fff}
+.nt{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.nt .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.nt b{display:block;font:600 13px Montserrat;color:var(--navy)}
+.nt p{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.nt small{font-size:10.5px;color:#9AA4B5}
+.nt.un b:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-left:6px;vertical-align:middle}
+.grp{font:600 11px Montserrat;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px}
+.mn{background:#fff;border-radius:18px;padding:2px 14px;box-shadow:0 4px 12px rgba(14,63,126,.06);margin-bottom:10px}
+.mn div{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mn div:last-child{border:0}
+.mn svg{color:var(--navy)}
+.mn .v{margin-left:auto;font-size:12px;color:var(--muted)}
+.tg{margin-left:auto;width:38px;height:22px;border-radius:11px;background:var(--orange);position:relative}
+.tg:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.off{background:#D5DCE6}.tg.off:after{right:auto;left:3px}
+.avatar{width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:800 22px Montserrat}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 22px;padding:0 30px;margin-top:10px}
+.pinpad span{height:52px;border-radius:50%;display:grid;place-items:center;font:600 24px Montserrat;color:var(--navy)}
+.dots{display:flex;gap:16px;justify-content:center;margin:18px 0 6px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #C7D1DF}
+.dots i.f{background:var(--orange);border-color:var(--orange)}
+.seg2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg2 span{padding:8px 11px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:12px;color:var(--text)}
+.seg2 .on{border-color:var(--orange);color:var(--orange);background:var(--soft);font-weight:500}
+.method{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:7px}
+.method.on{border-color:var(--orange);box-shadow:0 0 0 3px rgba(240,122,12,.1)}
+.method .lg{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 11px Montserrat;color:#fff}
+.method b{font:600 13px Montserrat;color:var(--navy);display:block}
+.method small{font-size:11px;color:var(--muted)}
+.method .rd{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid #C7D1DF}
+.method.on .rd{border:6px solid var(--orange)}
+.receipt{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(14,63,126,.08);position:relative}
+.receipt:after{content:"";position:absolute;left:12px;right:12px;bottom:-8px;height:16px;background:radial-gradient(circle at 8px 0,transparent 8px,#fff 8.5px) 0 0/16px 16px repeat-x}
+.offline{background:#2B3445;color:#fff;font-size:12px;padding:8px 18px;display:flex;align-items:center;gap:8px}
+.ttl{font:700 16px Montserrat;color:var(--navy);margin:2px 0 8px}
+.bsum{font:800 26px Montserrat;color:var(--navy)}
+.muted{color:var(--muted);font-size:12px}
+.slide{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.slide i{width:7px;height:7px;border-radius:4px;background:#D5DCE6}.slide i.on{width:20px;background:var(--orange)}
+.pill{white-space:nowrap}.hdr b{white-space:nowrap}
+.badge2{white-space:nowrap}
+.badge2{align-self:flex-start}
+</style></head><body>
+<div class="hd"><h1 class="t">Универсал Кредит — все экраны приложения</h1>
+<p class="t">Вариант B «Баннер» · 28 экранов по SRS (F-01 — F-15) · данные продуктов, филиалов и способов оплаты — с u-credit.kg</p></div>
+<div id="root"></div>
+<script>const P={
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+ back:'<path d="M15 18l-6-6 6-6"/>',
+ home:'<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ leaf:'<path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21l8-8"/>',
+ sprout:'<path d="M12 21V11"/><path d="M12 11C12 7 9 4 4 4c0 4 3 7 8 7zM12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+ bag:'<path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+ id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ cam:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ down:'<path d="M6 9l6 6 6-6"/>'};
+const I=(n,s=22)=>`<svg class="i" viewBox="0 0 24 24" style="width:${s}px;height:${s}px">${P[n]}</svg>`;
+const st=`<div class="status"><span>9:41</span><svg viewBox="0 0 60 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="34" y="1" width="22" height="10" rx="3" fill="none" stroke="#fff"/><rect x="36" y="3" width="15" height="6" rx="1.5"/></svg></div>`;
+const logo=`<div class="logo"><div class="mark"></div><div class="wm">Универсал<br>Кредит</div></div>`;
+const nav=on=>`<div class="nav">
+ <div class="${on==0?'on':''}">${I('home',20)}${on==0?'Главная':'Главная'}</div>
+ <div class="${on==1?'on':''}">${I('list',20)}Кредиты</div>
+ <div class="fab">${I('plus',24)}</div>
+ <div class="${on==3?'on':''}">${I('pin',20)}Филиалы</div>
+ <div class="${on==4?'on':''}">${I('user',20)}Профиль</div></div>`;
+const stepHdr=(n,title,name)=>`<div class="hdr round">${st}<div class="in">
+ <div class="back"><div class="ib">${I('back',20)}</div><b>Заявка на кредит</b></div>
+ <div class="steps">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}"></span>`).join('')}</div>
+ <div class="stepname"><span>Шаг ${n} из 3 · ${title}</span><span>${name}</span></div></div></div>`;
+
+
+Object.assign(P,{
+ plane:'<path d="M2 16l20-8-6 13-3-6-11 1z"/><path d="M13 15l3-4"/>',
+ cart:'<path d="M3 4h2l2.5 11h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="18" cy="19.5" r="1.5"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+ dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+ wifi:'<path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.5-2.8M22 8.8A15 15 0 0 0 11 5"/><path d="M12 20h.01"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ finger:'<path d="M12 11v3a8 8 0 0 1-2 5M8 9a4 4 0 0 1 8 0v4M5 12a7 7 0 0 1 14-3M16 16a12 12 0 0 1-1 4M9 21a10 10 0 0 0 1.5-3"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ nav:'<path d="M3 11l18-8-8 18-2-8z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ store:'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/>',
+ send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ percent:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'
+});
+const stD=st.replace('class="status"','class="status dk"').replace('fill="#fff"','fill="#1B2434"').replace('stroke="#fff"','stroke="#1B2434"');
+const phone=(x,bg)=>`<div class="phone"><div class="scr"${bg?` style="background:${bg}"`:''}>${x}</div></div>`;
+const tabHdr=(title,sub,right)=>`<div class="hdr tab round">${st}<div class="in">
+ <div class="topbar"><h2 style="margin:6px 0 0;font:800 21px Montserrat">${title}</h2>${right||`<div class="ib">${I('bell',20)}<span class="dot"></span></div>`}</div>
+ ${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
+const backHdr=(title,sub,right)=>`<div class="hdr tab round">${st}<div class="in">
+ <div class="back"><div class="ib">${I('back',20)}</div><b>${title}</b>${right?`<span style="margin-left:auto">${right}</span>`:''}</div>
+ ${sub?`<div class="sub" style="margin-top:10px">${sub}</div>`:''}</div></div>`;
+const PR=[
+ ['Женское предпринимательство','3 000 000 сом · до 60 мес.','29,59%','heart','#FCE8F1','#D6457E'],
+ ['Кредиты на устойчивое развитие','3 000 000 сом · до 60 мес.','29,59%','leaf','#E8F5EC','#2E9B55'],
+ ['Кредит «Мигрант»','3 000 000 сом · до 60 мес.','29,2–29,59%','plane','#E6EFFA','#2A78C8'],
+ ['Потребительский кредит','1 000 000 сом · до 48 мес.','29,2%','bag','#FFF1E0','#F07A0C'],
+ ['Кредит на приобретение товара','150 000 сом · до 24 мес.','29,2%','cart','#F1ECFB','#7A5AC8'],
+ ['Развитие сельского хозяйства','3 000 000 сом · до 48 мес.','29,59%','sprout','#EAF6E3','#4E9A2C'],
+ ['Ремонт и строительство','3 000 000 сом · до 48 мес.','29,59%','tool','#FFF6DC','#C98A00'],
+ ['Развитие бизнеса','3 000 000 сом · до 60 мес.','29,59%','brief','#E9EEF7','#0E3F7E']];
+const prod=(p,small)=>`<div class="prod"><div class="ic" style="background:${p[4]};color:${p[5]}">${I(p[3])}</div><div><b>${p[0]}</b><small>до ${p[1]}</small></div><div class="rt">ставка<br><b>${p[2]}</b></div></div>`;
+const SCR={};
+
+/* ===== F-01 ===== */
+SCR.login=phone(`<div class="hdr big" style="border-radius:0 0 34px 34px">${st}<div class="in" style="padding-bottom:70px">
+ <div class="topbar">${logo}<div class="pill" style="color:var(--navy)">${I('globe',14)} RU</div></div>
+ <h2 style="margin-top:34px">Добро пожаловать!</h2><div class="sub">Войдите по номеру телефона — пароль не нужен</div></div></div>
+ <div class="float card" style="margin-top:-46px">
+  <div class="lbl">Номер телефона</div>
+  <div class="fld focus" style="padding-left:12px;font:600 18px Montserrat;color:var(--navy)"><label style="left:12px">Мобильный, Кыргызстан</label>+996 700 123 45|</div>
+  <div class="btn or" style="margin-top:6px">Получить код ${I('arrow',18)}</div>
+  <div class="note">Отправим SMS с кодом из 4 цифр</div></div>
+ <div class="scroll" style="padding-top:4px">
+  <div class="chk"><i>${I('check',14)}</i>Принимаю условия обслуживания и даю согласие на обработку персональных данных</div>
+  <div class="btn lt">Продолжить как гость</div>
+  <div class="note" style="margin-top:14px">МКК «Универсал Кредит» · Свидетельство НБКР №66</div></div>`);
+SCR.code=phone(`${backHdr('Вход','Код отправлен на +996 700 ••• 456')}
+ <div class="scroll" style="text-align:center;padding-top:30px">
+  <div class="ttl">Введите код из SMS</div>
+  <div class="otp"><span>3</span><span>9</span><span>1</span><span class="cur"></span></div>
+  <div class="note" style="font-size:12px">Отправить повторно через 0:48</div>
+  <div class="warn" style="text-align:left;margin-top:22px">${I('info',18)}<span>Код действует 5 минут. После 5 неверных попыток вход блокируется на 30 минут.</span></div>
+  <div class="pinpad" style="margin-top:20px">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<span>${k}</span>`).join('')}</div></div>`,'#fff');
+SCR.pin=phone(`${backHdr('Защита входа')}
+ <div class="scroll" style="text-align:center;padding-top:26px">
+  <div class="ttl">Придумайте PIN-код</div><div class="muted">4 цифры для быстрого входа</div>
+  <div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+  <div class="pinpad" style="margin-top:22px">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<span>${k}</span>`).join('')}</div>
+  <div class="card" style="display:flex;align-items:center;gap:12px;text-align:left;margin-top:18px">${I('finger',26)}<div><b style="font:700 13px Montserrat;color:var(--navy)">Вход по отпечатку</b><div class="muted">или Face ID</div></div><span class="tg"></span></div></div>`,'#fff');
+
+/* ===== F-02 ===== */
+const homeHdr=name=>`<div class="hdr big">${st}<div class="in">
+  <div class="topbar">${logo}<div class="ib">${I('bell',20)}<span class="dot"></span></div></div>
+  <div class="hello">${name?`Добрый день, ${name}`:'Добрый день!'}</div>
+  <h2>Ваша история успеха<br>начинается здесь</h2></div></div>
+ <div class="float card">
+  <div class="lbl">Сколько вам нужно?</div>
+  <div class="amount"><div class="pm">−</div><div class="v">150 000 <span>сом</span></div><div class="pm">+</div></div>
+  <div class="slider"><i style="width:22%"></i><b style="left:19%"></b></div>
+  <div class="btn or" style="margin-top:14px">Получить кредит ${I('arrow',18)}</div></div>`;
+SCR.home=phone(`${homeHdr('Айгуль')}
+ <div class="body">
+  <div class="qa"><div><i>${I('calc')}</i>Калькулятор</div><div><i>${I('card')}</i>Погасить</div><div><i>${I('pin')}</i>Филиалы</div><div><i>${I('chat')}</i>Поддержка</div></div>
+  <div class="pay" style="background:linear-gradient(90deg,#E9790B,#F29A1C)">${I('clock',26)}<div><small style="color:#FFE6C2">Платёж через 3 дня · 25 декабря</small><b>16 711 сом</b></div><div class="go" style="background:#fff;color:var(--orange)">Оплатить</div></div>
+  <div class="li" style="margin-top:10px"><div class="ic">${I('doc')}</div><div><b>Заявка UK-48213</b><small>Потребительский · 150 000 сом</small></div><div class="end"><span class="badge2 b-wait">На рассмотрении</span></div></div>
+ </div>${nav(0)}`);
+SCR.guest=phone(`${homeHdr('').replace('<span class="dot"></span>','')}
+ <div class="body">
+  <div class="warn blue" style="margin-top:14px">${I('lock',18)}<span>Чтобы подать заявку и видеть свои кредиты, войдите по номеру телефона. <b>Войти →</b></span></div>
+  <div class="qa" style="margin-top:4px"><div><i>${I('calc')}</i>Калькулятор</div><div><i>${I('percent')}</i>Продукты</div><div><i>${I('pin')}</i>Филиалы</div><div><i>${I('chat')}</i>Поддержка</div></div>
+  <div class="h3">Продукты <a>Все 8 →</a></div>
+  <div class="prods">${prod(PR[3])}</div>
+ </div>${nav(0)}`);
+
+/* ===== F-03 ===== */
+SCR.calc=phone(`${backHdr('Калькулятор','Предварительный расчёт платежа')}
+ <div class="scroll">
+  <div class="sel" style="margin-bottom:10px"><div class="ic">${I('bag',18)}</div>Потребительский · 29,2%<span class="ch">${I('down',18)}</span></div>
+  <div class="card">
+   <div class="lbl">Сумма</div>
+   <div class="amount"><div class="pm">−</div><div class="v">150 000 <span>сом</span></div><div class="pm">+</div></div>
+   <div class="slider"><i style="width:14%"></i><b style="left:11%"></b></div>
+   <div class="ends"><span>10 000</span><span>1 000 000</span></div>
+   <div class="lbl" style="margin-top:12px">Срок, месяцев (3–48)</div>
+   <div class="chips"><span>6</span><span class="on">12</span><span>24</span><span>36</span><span>48</span></div>
+   <div class="seg" style="margin:10px 0 0"><span class="on">Аннуитетный</span><span>Дифференцированный</span></div></div>
+  <div class="sum" style="margin-top:0"><div class="m"><span style="font-size:12.5px;color:#B8CBE6">Платёж в месяц</span><b>14 564 сом</b></div>
+   <div class="r"><span>Переплата</span><b>24 769 сом</b></div><div class="r"><span>Всего к возврату</span><b>174 769 сом</b></div><div class="r"><span>Комиссия 1%</span><b>1 500 сом</b></div></div>
+  <div style="display:flex;gap:8px"><div class="btn lt" style="flex:1;padding:13px">${I('list',18)} График</div><div class="btn" style="flex:1.4;padding:13px">Подать заявку</div></div>
+  <div class="note">Предварительный расчёт. Точные условия — после рассмотрения заявки.</div></div>`);
+const sch=[[1,'25.01','10 914','3 650','139 086'],[2,'25.02','11 180','3 384','127 906'],[3,'25.03','11 452','3 112','116 454'],[4,'25.04','11 730','2 834','104 724'],[5,'25.05','12 016','2 548','92 708'],[6,'25.06','12 308','2 256','80 400'],[7,'25.07','12 608','1 956','67 792'],[8,'25.08','12 914','1 650','54 878'],[9,'25.09','13 229','1 335','41 649'],[10,'25.10','13 551','1 013','28 099'],[11,'25.11','13 880','684','14 218'],[12,'25.12','14 218','346','0']];
+SCR.sched=phone(`${backHdr('График платежей','150 000 сом · 12 мес. · 29,2% · аннуитет')}
+ <div class="scroll"><div class="card" style="padding:10px 12px">
+  <table class="t"><tr><th>№ · дата</th><th>Осн. долг</th><th>Проценты</th><th>Остаток</th></tr>
+  ${sch.map(r=>`<tr><td>${r[0]} · ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}
+  <tr><td><b>Итого</b></td><td><b>150 000</b></td><td><b>24 769</b></td><td></td></tr></table></div>
+  <div class="btn lt">${I('dl',18)} Скачать PDF</div></div>`);
+
+/* ===== F-04 ===== */
+SCR.prods=phone(`${tabHdr('Кредиты','8 продуктов · сумма от 10 000 сом')}
+ <div class="scroll"><div class="tabs"><span class="on">Продукты</span><span>Мои кредиты</span></div>
+  <div class="prods">${PR.slice(0,6).map(p=>prod(p)).join('')}</div></div>${nav(1)}`);
+SCR.prodcard=phone(`<div class="hdr round">${st}<div class="in">
+  <div class="back"><div class="ib">${I('back',20)}</div><b>Потребительский кредит</b></div>
+  <div style="display:flex;gap:16px;margin-top:16px">
+   <div><div class="sub" style="margin:0">Сумма до</div><b style="font:800 20px Montserrat">1 млн</b></div>
+   <div><div class="sub" style="margin:0">Ставка</div><b style="font:800 20px Montserrat">29,2%</b></div>
+   <div><div class="sub" style="margin:0">Срок до</div><b style="font:800 20px Montserrat">48 мес.</b></div></div></div></div>
+ <div class="scroll"><div class="tabs"><span class="on">Условия</span><span>Документы</span></div>
+  <div class="card" style="padding:8px 14px">
+   <div class="kv"><span>Комиссия</span><b>1,0%</b></div>
+   <div class="kv"><span>Эффективная ставка</span><b>33,68–38,03%</b></div>
+   <div class="kv"><span>Цели</span><b>ремонт, мебель, авто,<br>семейные события</b></div></div>
+  <div class="grp">Обеспечение · новый клиент</div>
+  <div class="card" style="padding:8px 14px">
+   <div class="kv"><span>до 100 000</span><b>без поручителя</b></div>
+   <div class="kv"><span>100 001 – 200 000</span><b>1 поручитель</b></div>
+   <div class="kv"><span>200 001 – 400 000</span><b>2 поручителя</b></div>
+   <div class="kv"><span>свыше 400 000</span><b>залог имущества</b></div></div>
+  <div style="display:flex;gap:8px"><div class="btn lt" style="flex:1;padding:13px">Рассчитать</div><div class="btn or" style="flex:1.3;padding:13px">Подать заявку</div></div></div>`);
+
+/* ===== F-05..F-07 ===== */
+SCR.step1=phone(`${stepHdr(1,'Условия','Данные →')}
+ <div class="scroll">
+  <div class="lbl">Кредитный продукт</div>
+  <div class="sel" style="margin-bottom:10px"><div class="ic">${I('bag',18)}</div>Потребительский · 29,2%<span class="ch">${I('down',18)}</span></div>
+  <div class="card">
+   <div class="lbl">Сумма кредита</div>
+   <div class="amount"><div class="pm">−</div><div class="v">150 000 <span>сом</span></div><div class="pm">+</div></div>
+   <div class="slider"><i style="width:14%"></i><b style="left:11%"></b></div>
+   <div class="ends"><span>10 000</span><span>1 000 000</span></div>
+   <div class="lbl" style="margin-top:12px">Срок, месяцев</div>
+   <div class="chips"><span>6</span><span class="on">12</span><span>24</span><span>36</span><span>48</span></div>
+   <div class="lbl" style="margin-top:12px">Цель кредита</div>
+   <div class="seg2" style="margin:0"><span>Ремонт</span><span class="on">Покупка техники</span><span>Авто</span><span>Другое</span></div></div>
+  <div class="warn blue">${I('shield',18)}<span>Для 150 000 сом нужен 1 поручитель (новый клиент)</span></div>
+  <div class="sum" style="margin:0 0 10px;padding:12px 16px"><div class="m" style="margin:0;padding:0;border:0"><span style="font-size:12.5px;color:#B8CBE6">Платёж в месяц*</span><b>14 564 сом</b></div></div>
+  <div class="btn">Продолжить ${I('arrow',18)}</div></div>`);
+SCR.step2a=phone(`${stepHdr(2,'Данные','Подтверждение →')}
+ <div class="scroll">
+  <div class="fld">${I('user')}<label>ФИО</label>Асанова Айгуль Маратовна</div>
+  <div class="fld">${I('id')}<label>ПИН</label>2150319900012 · возраст 36 ✓</div>
+  <div class="fld focus">${I('cal')}<label>Паспорт действует до</label>14.08.2031|</div>
+  <div class="fld">${I('phone')}<label>Телефон (вход)</label>+996 700 123 456</div>
+  <div class="fld ph">${I('phone')}<label>Доп. телефон (необязательно)</label>+996</div>
+  <div class="fld">${I('home')}<label>Адрес проживания</label>Чуйская обл., г. Кант, ул. Ленина 12</div>
+  <div class="fld">${I('pin')}<label>Ближайший филиал</label>Кант, ул. Ленина 90а · 1,2 км</div>
+  <div class="slide"><i class="on"></i><i></i></div>
+  <div class="btn">Далее ${I('arrow',18)}</div></div>`);
+SCR.step2b=phone(`${stepHdr(2,'Данные','Подтверждение →')}
+ <div class="scroll">
+  <div class="lbl">Источник дохода</div>
+  <div class="seg"><span class="on">Свой бизнес</span><span>По найму</span><span>Хозяйство</span></div>
+  <div class="fld">${I('store')}<label>Вид деятельности</label>Торговля одеждой, рынок «Дордой»</div>
+  <div style="display:flex;gap:8px"><div class="fld" style="flex:1;padding-left:12px"><label style="left:12px">Доход в месяц</label>60 000 сом</div><div class="fld" style="flex:1;padding-left:12px"><label style="left:12px">Расходы и кредиты</label>35 000 сом</div></div>
+  <div class="warn">${I('alert',18)}<span>Платёж может быть слишком высоким для вашего дохода. Подать заявку всё равно можно.</span></div>
+  <div class="lbl">Фото паспорта</div>
+  <div class="upl"><div class="ok">${I('check',20)}Лицевая</div><div class="ok">${I('check',20)}Обратная</div></div>
+  <div class="upl"><div>${I('cam',20)}Справка о доходе<br><small style="color:var(--muted)">можно принести в офис</small></div></div>
+  <div class="chk"><i>${I('check',14)}</i>Согласие на обработку данных и запрос в кредитное бюро</div>
+  <div class="slide"><i></i><i class="on"></i></div>
+  <div class="btn">Далее ${I('arrow',18)}</div></div>`);
+SCR.step3=phone(`${stepHdr(3,'Подтверждение','')}
+ <div class="scroll">
+  <div class="card" style="padding:4px 16px">
+   <div class="rv"><span>Продукт</span><b>Потребительский</b></div>
+   <div class="rv"><span>Сумма · срок</span><b>150 000 сом · 12 мес.</b></div>
+   <div class="rv"><span>Платёж в месяц</span><b>≈ 14 564 сом</b></div>
+   <div class="rv"><span>Поручитель</span><b>нужен 1</b></div>
+   <div class="rv"><span>Филиал</span><b>Кант, ул. Ленина 90а</b></div>
+   <div class="rv"><span style="color:var(--orange)">${I('edit',14)} Изменить данные</span><b></b></div></div>
+  <div style="text-align:center"><b style="font:700 15px Montserrat;color:var(--navy)">Код из SMS</b><div class="lbl" style="margin-top:4px">Отправили на +996 700 ••• 456</div></div>
+  <div class="otp"><span>4</span><span>8</span><span class="cur"></span><span></span></div>
+  <div class="note" style="margin-bottom:12px">Повторно через 0:42 · осталось 3 попытки</div>
+  <div class="btn or">${I('shield',18)} Подписать и отправить</div>
+  <div class="note">Код — простая электронная подпись заявки. Он не обязывает брать кредит.</div></div>`);
+SCR.sent=phone(`<div style="background:#fff">${stD}</div>
+ <div class="succ"><div class="badge">${I('check',54)}</div>
+  <h2>Заявка отправлена!</h2>
+  <p>Кредитный специалист филиала в Канте свяжется с вами в течение рабочего дня.</p>
+  <div class="tag">${I('doc',16)} № UK-48213</div></div>
+ <div style="padding:0 22px 26px"><div class="btn" style="margin-bottom:10px">Отслеживать статус</div><div class="btn lt">На главную</div></div>`,'#fff');
+
+/* ===== F-08 ===== */
+const stHdr=(pill,color)=>`<div class="hdr round">${st}<div class="in">
+  <div class="back"><div class="ib">${I('back',20)}</div><b>Заявка UK-48213</b></div>
+  <div style="display:flex;justify-content:space-between;align-items:end;margin-top:14px">
+   <div><div class="sub" style="margin:0">Потребительский · 12 мес.</div><b style="font:800 24px Montserrat">150 000 сом</b></div>
+   <span class="pill" style="color:${color||'var(--orange)'}"><i style="background:${color||'var(--orange)'}"></i>${pill}</span></div></div></div>`;
+const agent=`<div class="card"><div class="agent"><div class="ava">БК</div><div><b style="font:700 13.5px Montserrat;color:var(--navy)">Бакыт Кадыров</b><div class="muted">Кредитный специалист · Кант</div></div><div class="call">${I('phone',18)}</div></div></div>`;
+SCR.status=phone(`${stHdr('На рассмотрении')}
+ <div class="scroll"><div class="card">
+  <div class="tl">
+   <div class="done"><b>Принята</b><small>11 декабря, 09:14</small></div>
+   <div class="now"><b>На рассмотрении</b><small>Обычно до 1 рабочего дня</small></div>
+   <div class="off"><b>Встреча со специалистом</b><small>Проверка документов или бизнеса</small></div>
+   <div class="off"><b>Решение</b><small>Одобрение или отказ</small></div>
+   <div class="off"><b>Выдача</b><small>Подписание договора в филиале</small></div></div></div>
+  ${agent}<div class="btn lt" style="color:#C62E2E">Отменить заявку</div></div>`);
+SCR.docs=phone(`${stHdr('Документы','#C98A00')}
+ <div class="scroll">
+  <div class="warn">${I('info',18)}<span><b>Комментарий специалиста:</b> загрузите, пожалуйста, справку о доходе и паспорт поручителя.</span></div>
+  <div class="li"><div class="ic">${I('doc')}</div><div><b>Справка о доходе</b><small>фото или PDF до 10 МБ</small></div><div class="end">${I('cam',20)}</div></div>
+  <div class="li"><div class="ic">${I('id')}</div><div><b>Паспорт поручителя</b><small>обе стороны</small></div><div class="end"><span class="badge2 b-ok">Загружен</span></div></div>
+  <div class="li"><div class="ic">${I('home')}</div><div><b>Справка с места жительства</b><small>можно принести в филиал</small></div><div class="end">${I('cam',20)}</div></div>
+  <div class="btn" style="margin-top:6px">${I('send',18)} Отправить специалисту</div>
+  <div class="note">После загрузки заявка вернётся на рассмотрение</div>${agent}</div>`);
+SCR.approved=phone(`${stHdr('Одобрена','#1E7F45')}
+ <div class="scroll">
+  <div class="sum" style="margin-top:0;background:linear-gradient(135deg,#1E7F45,#2E9B55)"><div class="m"><span style="font-size:12.5px;color:#D3F0DD">Одобрено</span><b>120 000 сом</b></div>
+   <div class="r" style="color:#D3F0DD"><span>Срок</span><b>12 мес.</b></div><div class="r" style="color:#D3F0DD"><span>Ставка</span><b>29,2%</b></div><div class="r" style="color:#D3F0DD"><span>Платёж в месяц</span><b>11 651 сом</b></div></div>
+  <div class="warn blue">${I('info',18)}<span>Одобрено меньше, чем вы запрашивали (150 000 сом).</span></div>
+  <div class="card"><div class="lbl">Подписание договора</div><b style="font:700 13.5px Montserrat;color:var(--navy)">Кант, ул. Ленина 90а (возле KFC)</b><div class="muted" style="margin-top:3px">Возьмите паспорт и паспорт супруга(-и)</div>
+   <div class="mini"><span>${I('nav',15)} Маршрут</span><span>${I('phone',15)} Позвонить</span></div></div>
+  <div class="btn or">Принять условия</div><div class="btn lt" style="margin-top:8px">Отказаться</div></div>`);
+SCR.reject=phone(`${stHdr('Отказ','#C62E2E')}
+ <div class="scroll" style="text-align:center;padding-top:30px">
+  <div style="width:84px;height:84px;border-radius:50%;background:#FDEDED;color:#C62E2E;display:grid;place-items:center;margin:0 auto">${I('info',40)}</div>
+  <div class="ttl" style="margin-top:18px">К сожалению, сейчас мы не можем выдать кредит</div>
+  <p class="muted" style="line-height:1.45;font-size:13px">Спасибо, что выбрали нас. Подать новую заявку можно через 30 дней — с 10 января 2027 года.</p>
+  <div class="card" style="text-align:left;margin-top:16px"><b style="font:700 13px Montserrat;color:var(--navy)">Есть вопросы?</b><div class="muted" style="margin-top:3px">Позвоните в филиал или напишите в поддержку</div>
+   <div class="mini"><span>${I('phone',15)} Филиал</span><span>${I('chat',15)} Поддержка</span></div></div>
+  <div class="btn lt" style="margin-top:6px">На главную</div></div>`);
+
+/* ===== F-09, F-10 ===== */
+SCR.loans=phone(`${tabHdr('Кредиты','2 активных · 1 закрыт')}
+ <div class="scroll"><div class="tabs"><span>Продукты</span><span class="on">Мои кредиты</span></div>
+  <div class="card"><div style="display:flex;justify-content:space-between"><div><b style="font:700 14px Montserrat;color:var(--navy)">Развитие бизнеса</b><div class="muted">Договор № 04-2026-1187</div></div><span class="badge2 b-ok">Активен</span></div>
+   <div class="prog"><i style="width:25%"></i></div><div class="muted">погашено 6 из 24 платежей</div>
+   <div style="display:flex;justify-content:space-between;margin-top:10px"><div><div class="muted">Остаток долга</div><b style="font:800 18px Montserrat;color:var(--navy)">240 561 сом</b></div><div style="text-align:right"><div class="muted">Платёж 25.12</div><b style="font:800 18px Montserrat;color:var(--orange)">16 711</b></div></div></div>
+  <div class="card"><div style="display:flex;justify-content:space-between"><div><b style="font:700 14px Montserrat;color:var(--navy)">Товар в кредит</b><div class="muted">Магазин «Техно» · Холодильник LG</div></div><span class="badge2 b-late">Просрочка 3 дн.</span></div>
+   <div class="prog"><i style="width:40%"></i></div><div class="muted">погашено 4 из 10 платежей</div>
+   <div style="display:flex;justify-content:space-between;margin-top:10px"><div><div class="muted">Остаток долга</div><b style="font:800 18px Montserrat;color:var(--navy)">38 200 сом</b></div><div style="text-align:right"><div class="muted">К оплате</div><b style="font:800 18px Montserrat;color:#C62E2E">6 480</b></div></div></div>
+  <div class="li" style="opacity:.75"><div class="ic" style="background:#EEF1F5;color:#6B7689">${I('check')}</div><div><b>Потребительский</b><small>Закрыт 14.03.2025</small></div><div class="chev">${I('arrow',18)}</div></div></div>${nav(1)}`);
+SCR.loan=phone(`<div class="hdr round">${st}<div class="in">
+  <div class="back"><div class="ib">${I('back',20)}</div><b>Развитие бизнеса</b></div>
+  <div class="sub" style="margin-top:12px">Остаток долга</div><b style="font:800 26px Montserrat">240 561 сом</b>
+  <div class="prog" style="background:rgba(255,255,255,.3)"><i style="width:25%;background:#fff"></i></div><div class="sub" style="margin:0">6 из 24 платежей · выдан 25.06.2026</div></div></div>
+ <div class="scroll">
+  <div class="card" style="padding:8px 14px">
+   <div class="kv"><span>Сумма выдачи</span><b>300 000 сом</b></div>
+   <div class="kv"><span>Ставка · способ</span><b>29,59% · аннуитет</b></div>
+   <div class="kv"><span>Ближайший платёж</span><b>25.12 · 16 711 сом</b></div>
+   <div class="kv"><span>Досрочно на сегодня</span><b>243 107 сом</b></div></div>
+  <div class="card" style="padding:8px 12px"><table class="t"><tr><th>№ · дата</th><th>Платёж</th><th>Статус</th></tr>
+   <tr class="paid"><td>5 · 25.11</td><td>16 711</td><td>оплачен</td></tr>
+   <tr class="paid"><td>6 · 25.12</td><td>16 711</td><td>оплачен</td></tr>
+   <tr class="next"><td>7 · 25.01</td><td>16 711</td><td>ожидается</td></tr>
+   <tr><td>8 · 25.02</td><td>16 711</td><td>ожидается</td></tr></table></div>
+  <div style="display:flex;gap:8px"><div class="btn or" style="flex:1.2;padding:13px">Оплатить</div><div class="btn lt" style="flex:1;padding:13px;font-size:13px">${I('dl',16)} Справка</div></div></div>`);
+const M=(c,t,n,s,on)=>`<div class="method${on?' on':''}"><div class="lg" style="background:${c}">${t}</div><div><b>${n}</b><small>${s}</small></div><span class="rd"></span></div>`;
+SCR.pay=phone(`${backHdr('Погашение','Развитие бизнеса · № 04-2026-1187')}
+ <div class="scroll">
+  <div class="card"><div class="lbl">Сумма к оплате</div><div class="bsum">16 711 <span style="font-size:16px;color:var(--muted)">сом</span></div>
+   <div class="seg2" style="margin:10px 0 0"><span class="on">Очередной платёж</span><span>Вся просрочка</span><span>Досрочно 243 107</span></div></div>
+  <div class="lbl">Способ оплаты</div>
+  ${M('#0FA36B','M','Мбанк','без комиссии · в день оплаты',1)}
+  ${M('#E30613','O24','Оптима-24','без комиссии · в день оплаты')}
+  ${M('#1C6DD0','Эл','Элсом','без комиссии · след. рабочий день')}
+  ${M('#E2007A','O!','О!Деньги','комиссия оператора · 2-й раб. день')}
+  <div class="li" style="padding:9px 12px"><div class="ic" style="width:34px;height:34px">${I('store',18)}</div><div><b>Терминалы, банки, офис</b><small>как оплатить без приложения</small></div><div class="chev">${I('arrow',18)}</div></div>
+  <div class="btn or">Перейти к оплате в Мбанк</div></div>`);
+SCR.receipt=phone(`${backHdr('Платёж принят')}
+ <div class="scroll" style="padding-top:20px">
+  <div class="receipt"><div style="text-align:center"><div style="width:58px;height:58px;border-radius:50%;background:#E6F6EC;color:#1E7F45;display:grid;place-items:center;margin:0 auto 8px">${I('check',30)}</div>
+   <div class="bsum">16 711 сом</div><div class="muted">25 декабря 2026, 14:32</div></div>
+   <div style="margin-top:12px">
+   <div class="kv"><span>Договор</span><b>№ 04-2026-1187</b></div>
+   <div class="kv"><span>Канал</span><b>Мбанк</b></div>
+   <div class="kv"><span>Комиссия</span><b>0 сом</b></div>
+   <div class="kv"><span>Зачисление</span><b>сегодня (оплата до 16:00)</b></div>
+   <div class="kv"><span>Остаток после зачисления</span><b>230 038 сом</b></div></div></div>
+  <div style="display:flex;gap:8px;margin-top:24px"><div class="btn lt" style="flex:1;padding:13px">${I('dl',16)} Квитанция</div><div class="btn" style="flex:1;padding:13px">Готово</div></div></div>`);
+
+/* ===== F-11..F-14 ===== */
+SCR.branches=phone(`${tabHdr('Филиалы','15 офисов в 4 регионах')}
+ <div class="scroll">
+  <div class="map"><div class="lake"></div><span class="pin" style="left:120px;top:70px"></span><span class="pin nv" style="left:60px;top:40px"></span><span class="pin nv" style="left:210px;top:110px"></span><span class="pin nv" style="left:250px;top:30px"></span><span class="me" style="left:150px;top:120px"></span></div>
+  <div class="filter"><span class="on">Рядом</span><span>Бишкек 3</span><span>Чуй 7</span><span>Ош 3</span><span>Иссык-Куль 2</span></div>
+  <div class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between"><b style="font:700 13.5px Montserrat;color:var(--navy)">Кант, ул. Ленина 90а</b><span class="muted">1,2 км</span></div><div class="muted" style="margin-top:3px">возле KFC · +996 708 15-10-24</div>
+   <div class="mini"><span>${I('phone',15)} Позвонить</span><span class="p">${I('nav',15)} Маршрут</span></div></div>
+  <div class="li"><div class="ic">${I('pin')}</div><div><b>Сокулук, ул. Фрунзе 132</b><small>+996 558 81-18-64 · 14 км</small></div></div></div>${nav(3)}`);
+SCR.notif=phone(`${backHdr('Уведомления','',`<span class="muted" style="color:#fff;font-size:12px">Прочитать все</span>`)}
+ <div class="scroll" style="background:#fff;margin-top:10px;border-radius:20px 20px 0 0;padding-top:4px">
+  <div class="grp">Сегодня</div>
+  <div class="nt un"><div class="ic" style="background:#E6F6EC;color:#1E7F45">${I('check',20)}</div><div><b>Заявка одобрена</b><p>UK-48213: одобрено 120 000 сом. Посмотрите условия.</p><small>10:42</small></div></div>
+  <div class="nt un"><div class="ic" style="background:#FFF1E0;color:var(--orange)">${I('clock',20)}</div><div><b>Платёж через 3 дня</b><p>25 декабря — 16 711 сом по договору 04-2026-1187</p><small>09:00</small></div></div>
+  <div class="grp">Вчера</div>
+  <div class="nt"><div class="ic" style="background:#FDEDED;color:#C62E2E">${I('alert',20)}</div><div><b>Просрочка 3 дня</b><p>Товар в кредит: оплатите 6 480 сом, чтобы не начислялись пени.</p><small>18:15</small></div></div>
+  <div class="nt"><div class="ic" style="background:#E6EFFA;color:var(--navy)">${I('money',20)}</div><div><b>Платёж зачислен</b><p>16 711 сом. Остаток 240 561 сом.</p><small>16:20</small></div></div>
+  <div class="nt"><div class="ic" style="background:#F1ECFB;color:#7A5AC8">${I('star',20)}</div><div><b>Новости</b><p>Кредит «Мигрант»: до 3 млн сом на 60 месяцев.</p><small>12:00</small></div></div></div>`);
+SCR.profile=phone(`<div class="hdr tab round">${st}<div class="in" style="display:flex;gap:14px;align-items:center;padding-top:10px">
+  <div class="avatar">АА</div><div><b style="font:800 18px Montserrat">Асанова Айгуль</b><div class="sub">+996 700 123 456 · ПИН •••• 0012</div></div></div></div>
+ <div class="scroll">
+  <div class="mn"><div>${I('hist',20)}История заявок<span class="v">3</span></div><div>${I('money',20)}История платежей</div><div>${I('doc',20)}Документы и справки</div><div>${I('home',20)}Адрес и доп. телефон<span class="v">${I('edit',16)}</span></div></div>
+  <div class="grp">Настройки</div>
+  <div class="mn"><div>${I('globe',20)}Язык<span class="v">Русский</span></div><div>${I('lock',20)}Сменить PIN-код</div><div>${I('finger',20)}Вход по отпечатку<span class="tg"></span></div><div>${I('bell',20)}Уведомления<span class="v">${I('arrow',16)}</span></div></div>
+  <div class="mn"><div style="color:#C62E2E">${I('out',20)}Выйти</div></div></div>${nav(4)}`);
+SCR.support=phone(`${backHdr('Поддержка')}
+ <div class="scroll">
+  <div class="card" style="display:flex;align-items:center;gap:12px"><div class="call" style="margin:0;width:46px;height:46px;background:linear-gradient(135deg,var(--amber),var(--orange))">${I('phone',22)}</div><div><b style="font:800 16px Montserrat;color:var(--navy)">+996 706 55-55-76</b><div class="muted">Горячая линия · +996 995 55-55-76</div></div></div>
+  <div class="qa" style="grid-template-columns:repeat(4,1fr);margin:0 0 12px"><div><i>${I('chat')}</i>WhatsApp</div><div><i>${I('phone')}</i>Перезвоните</div><div><i>${I('cam')}</i>Instagram</div><div><i>${I('mail')}</i>Почта</div></div>
+  <div class="grp">Частые вопросы</div>
+  <div class="mn"><div>Кто может получить кредит?<span class="v">${I('down',16)}</span></div><div>Что будет, если я просрочил платёж?<span class="v">${I('down',16)}</span></div><div>Где погасить кредит?<span class="v">${I('down',16)}</span></div></div>
+  <div class="mn"><div>${I('star',20)}Оставить отзыв</div><div>${I('alert',20)}Жалобы и предложения</div></div></div>`);
+
+/* ===== F-15, ОТ-5 ===== */
+SCR.goods=phone(`<div class="hdr round">${st}<div class="in">
+  <div class="back"><div class="ib">${I('back',20)}</div><b>Товар в кредит</b></div>
+  <div style="display:flex;gap:12px;align-items:center;margin-top:14px"><div style="width:52px;height:52px;border-radius:16px;background:#fff;color:#7A5AC8;display:grid;place-items:center">${I('cart',28)}</div>
+   <div><b style="font:800 17px Montserrat">Холодильник LG</b><div class="sub" style="margin:2px 0 0">Магазин «Техно» · через OGOGO</div></div></div></div></div>
+ <div class="scroll">
+  <div class="warn red">${I('alert',18)}<span>Просрочка 3 дня. Оплатите 6 480 сом, чтобы не начислялись пени.</span></div>
+  <div class="card" style="padding:8px 14px">
+   <div class="kv"><span>Цена товара</span><b>68 000 сом</b></div>
+   <div class="kv"><span>Ваш взнос</span><b>8 000 сом</b></div>
+   <div class="kv"><span>Сумма кредита</span><b>60 000 сом · 10 мес.</b></div>
+   <div class="kv"><span>Ставка</span><b>29,2%</b></div>
+   <div class="kv"><span>Выдан</span><b>02.09.2026</b></div></div>
+  <div class="warn blue">${I('info',18)}<span>Магазин не принимает платежи по кредиту. Платите через приложение, терминал или в офисе. Возврат или обмен товара — через магазин.</span></div>
+  <div class="btn or">Оплатить 6 480 сом</div></div>`);
+SCR.offline=phone(`<div class="hdr big" style="padding-bottom:0">${st}<div class="in" style="padding-bottom:58px">
+  <div class="topbar">${logo}<div class="ib">${I('bell',20)}</div></div>
+  <div class="hello">Добрый день, Айгуль</div><h2>Ваша история успеха<br>начинается здесь</h2></div></div>
+ <div class="offline" style="margin-top:-40px;position:relative;z-index:3;border-radius:14px;margin-left:18px;margin-right:18px">${I('wifi',18)} Нет соединения · данные на 08:12<span style="margin-left:auto;color:var(--amber)">${I('refresh',16)}</span></div>
+ <div class="body" style="padding-top:8px">
+  <div class="pay">${I('clock',26)}<div><small>Платёж до 25 декабря</small><b>16 711 сом</b></div><div class="go" style="opacity:.45">Оплатить</div></div>
+  <div class="warn" style="margin-top:12px">${I('info',18)}<span>Без интернета нельзя отправить заявку и оплатить. Черновик заявки сохранён — продолжите, когда появится сеть.</span></div>
+  <div class="li"><div class="ic">${I('doc')}</div><div><b>Черновик заявки</b><small>Шаг 2 из 3 · 150 000 сом</small></div><div class="chev">${I('arrow',18)}</div></div>
+ </div>${nav(0)}`);
+
+const SECTIONS=[
+ ['Вход и главная','F-01 вход по телефону, код и PIN · F-02 главная клиента',[['F-01','Вход по номеру','login'],['F-01','Код из SMS','code'],['F-01','PIN и отпечаток','pin'],['F-02','Главная клиента','home']]],
+ ['Калькулятор и продукты','F-03 калькулятор и график · F-04 продукты с сайта',[['F-03','Калькулятор','calc'],['F-03','График платежей','sched'],['F-04','Список продуктов','prods'],['F-04','Карточка продукта','prodcard']]],
+ ['Заявка на кредит','F-05 условия · F-06 анкета (2 экрана) · F-07 подпись кодом из SMS',[['F-05','Шаг 1 — условия','step1'],['F-06','Шаг 2 — личные данные','step2a'],['F-06','Шаг 2 — доход и фото','step2b'],['F-07','Шаг 3 — подтверждение','step3']]],
+ ['Статус заявки','Экран после отправки и F-08 — основные статусы',[['F-07','Заявка отправлена','sent'],['F-08','На рассмотрении','status'],['F-08','Нужны документы','docs'],['F-08','Одобрена','approved']]],
+ ['Мои кредиты и погашение','F-09 кредиты и график · F-10 оплата и квитанция',[['F-09','Мои кредиты','loans'],['F-09','Карточка кредита','loan'],['F-10','Выбор суммы и способа','pay'],['F-10','Платёж принят','receipt']]],
+ ['Сервисные экраны','F-11 филиалы · F-12 уведомления · F-13 профиль · F-14 поддержка',[['F-11','Филиалы','branches'],['F-12','Уведомления','notif'],['F-13','Профиль','profile'],['F-14','Поддержка','support']]],
+ ['Особые состояния','F-02 гость · F-08 отказ · F-15 товар в кредит · ОТ-5 без интернета',[['F-02','Главная гостя','guest'],['F-08','Отказ','reject'],['F-15','Товар в кредит (OGOGO)','goods'],['ОТ-5','Нет соединения','offline']]]];
+const only=(location.hash.match(/s(\d)/)||[])[1];
+document.getElementById('root').innerHTML=SECTIONS.map((s,i)=>(only!==undefined&&+only!==i)?'':`<section><h2 class="sec">${i+1}. ${s[0]}</h2><p class="sec">${s[1]}</p><div class="row">${s[2].map(c=>`<div><div class="cap"><b>${c[0]}</b> · ${c[1]}</div>${SCR[c[2]]}</div>`).join('')}</div></section>`).join('');
+if(only!==undefined){document.querySelectorAll('.hd').forEach(e=>e.style.display='none')}
+</script></body></html>
