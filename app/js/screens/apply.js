@@ -4,7 +4,7 @@ const PURPOSES = ['Оборотные средства', 'Оборудовани
 const INCOME_SOURCES = ['Свой бизнес', 'По найму', 'Хозяйство'];
 
 let applyStep = 1;
-const PHOTOS_REQUIRED = false; // временно: можно подать заявку без фото
+const PHOTOS_REQUIRED = true; // false — можно подать заявку без фото (только для локального просмотра демо)
 const draft = {
   purpose: 'Покупка техники', fio: 'Асанова Айгуль Маратовна', pin: '21503199000123', passportTill: '2031-08-14',
   phone2: '', address: 'Чуйская обл., г. Кант, ул. Ленина 12', branch: 'Кант, ул. Ленина 90а',
@@ -39,7 +39,7 @@ const stepErrors = {
   2: () => !/^[12]\d{13}$/.test(draft.pin) ? 'ПИН: 14 цифр, начинается с 1 или 2'
          : (ageFromPin(draft.pin) < 21 || ageFromPin(draft.pin) > 70) ? 'Кредит выдаётся с 21 до 70 лет'
          : new Date(draft.passportTill) < new Date() ? 'Паспорт просрочен' : '',
-  // PHOTOS_REQUIRED = false — фото паспорта и селфи пока необязательны (для показа демо).
+  // Фото паспорта и селфи обязательны; для локального показа можно поставить PHOTOS_REQUIRED = false.
   3: () => PHOTOS_REQUIRED && !(draft.photos.front && draft.photos.back && draft.photos.selfie) ? 'Добавьте 3 фото: паспорт с двух сторон и селфи с паспортом'
          : !draft.consent ? 'Нужно согласие на проверку' : '',
 };
