@@ -4,6 +4,7 @@ const PURPOSES = ['Оборотные средства', 'Оборудовани
 const INCOME_SOURCES = ['Свой бизнес', 'По найму', 'Хозяйство'];
 
 let applyStep = 1;
+const PHOTOS_REQUIRED = false; // временно: можно подать заявку без фото
 const draft = {
   purpose: 'Покупка техники', fio: 'Асанова Айгуль Маратовна', pin: '21503199000123', passportTill: '2031-08-14',
   phone2: '', address: 'Чуйская обл., г. Кант, ул. Ленина 12', branch: 'Кант, ул. Ленина 90а',
@@ -38,7 +39,8 @@ const stepErrors = {
   2: () => !/^[12]\d{13}$/.test(draft.pin) ? 'ПИН: 14 цифр, начинается с 1 или 2'
          : (ageFromPin(draft.pin) < 21 || ageFromPin(draft.pin) > 70) ? 'Кредит выдаётся с 21 до 70 лет'
          : new Date(draft.passportTill) < new Date() ? 'Паспорт просрочен' : '',
-  3: () => !(draft.photos.front && draft.photos.back && draft.photos.selfie) ? 'Добавьте 3 фото: паспорт с двух сторон и селфи с паспортом'
+  // PHOTOS_REQUIRED = false — фото паспорта и селфи пока необязательны (для показа демо).
+  3: () => PHOTOS_REQUIRED && !(draft.photos.front && draft.photos.back && draft.photos.selfie) ? 'Добавьте 3 фото: паспорт с двух сторон и селфи с паспортом'
          : !draft.consent ? 'Нужно согласие на проверку' : '',
 };
 
@@ -49,7 +51,7 @@ const applySteps = {
     return `${amountCard(st)}
     <div class="card"><div class="muted">Цель кредита</div><div class="chips">${PURPOSES.map(x =>
       `<span class="chip ${x === draft.purpose ? 'on' : ''}" onclick="draft.purpose='${x}'; App.refresh()">${x}</span>`).join('')}</div></div>
-    <div class="card" style="background:#eef4fd">🛡 Для ${som(st.amount)}: ${g[1]} (новый клиент)</div>
+    <div class="card" style="background:var(--soft)">🛡 Для ${som(st.amount)}: ${g[1]} (новый клиент)</div>
     <div class="card pay">
       <div class="row"><span class="muted">Платёж в месяц*</span><b style="font-size:20px">${som(m)}</b></div>
       <div class="row"><span class="muted">Ставка</span><span>${p.rate}%</span></div>
@@ -70,8 +72,8 @@ const applySteps = {
       `<span class="chip ${x === draft.source ? 'on' : ''}" onclick="draft.source='${x}'; App.refresh()">${x}</span>`).join('')}</div><br>
       ${f('activity', 'Вид деятельности / место работы')}${f('income', 'Доход в месяц, сом', 'number')}${f('expenses', 'Расходы и кредиты в месяц, сом', 'number')}
       <button class="chip" onclick="App.refresh()">Пересчитать нагрузку</button></div>
-    ${heavy ? `<div class="card" style="background:#fff3e2">⚠ Платёж может быть слишком высоким для вашего дохода. Подать заявку всё равно можно.</div>` : ''}
-    <div class="card"><div class="muted">Фото для проверки личности</div>
+    ${heavy ? `<div class="card" style="background:var(--warn)">⚠ Платёж может быть слишком высоким для вашего дохода. Подать заявку всё равно можно.</div>` : ''}
+    <div class="card"><div class="muted">Фото для проверки личности${PHOTOS_REQUIRED ? '' : ' (пока необязательно)'}</div>
       ${photo('front', 'Паспорт, лицевая')}${photo('back', 'Паспорт, обратная')}${photo('selfie', 'Селфи с паспортом')}</div>
     <label class="card muted" style="display:block"><input type="checkbox" ${draft.consent ? 'checked' : ''} style="width:auto"
       onchange="draft.consent=this.checked"> Согласен(на) на обработку данных, проверку через Тундук и запрос в кредитное бюро «Ишеним»</label>`;
@@ -119,7 +121,7 @@ App.screen('apply', {
     if (open && ['review', 'docs'].includes(open.status)) return `${header('Заявка на кредит', '', 'home')}<div class="body"><div class="card">
       У вас уже есть заявка ${open.id} на рассмотрении. Новую можно подать после решения по ней.
       <button class="btn" onclick="App.go('status')">Открыть заявку</button></div></div>`;
-    return `${header('Заявка на кредит', `Шаг ${applyStep} из 4 · ${STEP_NAMES[applyStep - 1]}`, applyStep > 1 ? '' : 'home')}
+    return `${header('Заявка на кредит', `Шаг ${applyStep} из 4 · ${STEP_NAMES[applyStep - 1]}`, applyStep > 1 ? { js: 'applyStep--; App.refresh()' } : 'home')}
     <div class="body">
       ${applySteps[applyStep](st)}
       <button class="btn ${applyStep === 4 ? 'orange' : ''}" onclick="applyNext()">${applyStep === 4 ? '🛡 Подписать и отправить' : 'Далее →'}</button>

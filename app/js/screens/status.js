@@ -5,7 +5,7 @@ const stepIndex = { review: 1, docs: 1, approved: 3, issued: 5, rejected: 2, can
 // Блок под шкалой для каждого статуса. Добавить статус = добавить ключ сюда и в STATUS (store.js).
 const statusBlocks = {
   review: a => `<button class="btn ghost" style="color:#c62828" onclick="cancelApp('${a.id}')">Отменить заявку</button>`,
-  docs: a => `<div class="card" style="background:#fff3e2"><b>Комментарий специалиста:</b> ${a.comment}</div>
+  docs: a => `<div class="card" style="background:var(--warn)"><b>Комментарий специалиста:</b> ${a.comment}</div>
     <div class="card">${photo('extra', 'Загрузить документ')}</div>
     <button class="btn" onclick="sendDocs('${a.id}')">Отправить специалисту</button>
     <div class="muted" style="text-align:center">После загрузки заявка вернётся на рассмотрение</div>`,
@@ -13,7 +13,7 @@ const statusBlocks = {
       <div class="row"><span>Одобрено</span><b style="font-size:26px">${som(a.approvedAmount)}</b></div>
       <div class="row"><span>Срок · ставка</span><span>${a.months} мес. · ${a.rate}%</span></div>
       <div class="row"><span>Платёж в месяц</span><span>${som(monthly(a.approvedAmount, a.rate, a.months))}</span></div></div>
-    ${a.approvedAmount < a.amount ? `<div class="card" style="background:#eef4fd">Одобрено меньше, чем вы запрашивали (${som(a.amount)}).</div>` : ''}
+    ${a.approvedAmount < a.amount ? `<div class="card" style="background:var(--soft)">Одобрено меньше, чем вы запрашивали (${som(a.amount)}).</div>` : ''}
     ${a.comment ? `<div class="card">💬 ${a.comment}</div>` : ''}
     <div class="card"><b>Подписание договора кодом из SMS</b><div class="muted">Любые 4 цифры</div>
       <input id="sign" maxlength="4" placeholder="••••" style="font-size:24px;text-align:center"></div>

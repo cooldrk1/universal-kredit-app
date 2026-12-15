@@ -17,6 +17,7 @@ App.screen('profile', {
         ${listItem('📄', 'Документы и справки', "alert('Заглушка')")}
       </div>
       <div class="card">
+        ${listItem('🌙', 'Тёмная тема', "Theme.toggle(); App.refresh()", Theme.dark ? 'Вкл' : 'Выкл')}
         ${listItem('🌐', 'Язык', "alert('Кыргызский / Русский')", 'Русский')}
         ${listItem('🔒', 'Сменить PIN-код', "login.step='pin'; App.go('login')")}
         ${listItem('💬', 'Поддержка', "App.go('support')")}

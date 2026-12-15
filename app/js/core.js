@@ -7,7 +7,15 @@ const App = {
 
   screen(name, def) { this.screens[name] = def; },
 
-  go(name) {
+  history: [],
+
+  // back = true: переход «назад», в историю не записываем
+  go(name, back = false) {
+    if (!back && this.current && this.current !== name) {
+      this.history.push(this.current);
+      if (this.history.length > 30) this.history.shift();
+    }
+    this.next = name;
     const s = this.screens[name];
     document.getElementById('screen').innerHTML = s.render(this.state);
     if (s.mounted) s.mounted(this.state);
@@ -17,7 +25,15 @@ const App = {
     window.scrollTo(0, 0);
   },
 
-  refresh() { this.go(this.current); },
+  refresh() { this.go(this.current, true); },
+
+  // «Назад»: на предыдущий экран, а если истории нет — на fallback (или главную)
+  // Экраны входа и «Заявка отправлена» пропускаем: на них не возвращаются.
+  back(fallback = 'home') {
+    let prev;
+    do prev = this.history.pop(); while (prev && (prev === 'sent' || (prev === 'login' && Data.user.loggedIn)));
+    this.go(prev || fallback, true);
+  },
 
   renderTabs(active) {
     document.getElementById('tabbar').innerHTML = this.tabs
@@ -26,6 +42,14 @@ const App = {
 
   start(name) { this.go(Data.user.loggedIn ? name : 'login'); },
 };
+
+// Тёмная тема: включается в Профиле, запоминается в localStorage
+const Theme = {
+  dark: localStorage.getItem('uk-theme') === 'dark',
+  apply() { document.documentElement.classList.toggle('dark', this.dark); },
+  toggle() { this.dark = !this.dark; localStorage.setItem('uk-theme', this.dark ? 'dark' : 'light'); this.apply(); },
+};
+Theme.apply();
 
 // Хелперы
 const som = n => Math.round(n).toLocaleString('ru-RU') + ' сом';
@@ -37,9 +61,14 @@ function monthly(amount, ratePct, months) {
   return amount * r / (1 - Math.pow(1 + r, -months));
 }
 
-// Шапка экрана (оранжевая), back = имя экрана для кнопки «назад»
+// Шапка экрана (оранжевая) с кнопкой «назад» на всех экранах, кроме главной.
+// back: '' — на предыдущий экран; 'имя' — на предыдущий, а если его нет, на этот экран;
+// {js: '...'} — свой обработчик (шаги внутри экрана); false — без кнопки.
 function header(title, sub = '', back = '') {
-  const b = back ? `<button class="back" onclick="App.go('${back}')">‹</button>` : '';
+  let click = '';
+  if (back && back.js) click = back.js;
+  else if (back !== false && App.next !== 'home') click = `App.back('${back || 'home'}')`;
+  const b = click ? `<button class="back" onclick="${click}" title="Назад">‹</button>` : '';
   return `<div class="head"><div style="display:flex;align-items:center">${b}<h1>${title}</h1></div><small>${sub}</small></div>`;
 }
 

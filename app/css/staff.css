@@ -5,7 +5,7 @@ body.staff{background:var(--bg)}
 .layout{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px;max-width:1200px;margin:0 auto}
 .qitem{cursor:pointer}.qitem.sel{outline:2px solid var(--orange2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.photos img{width:100%;border-radius:10px;border:1px solid #dde3ec}
-.check{padding:8px 0;border-bottom:1px solid #eef1f5}
+.photos img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.check{padding:8px 0;border-bottom:1px solid var(--line2)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{width:auto;flex:1}
 @media(max-width:800px){.layout,.grid2{grid-template-columns:1fr}}

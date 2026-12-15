@@ -15,13 +15,14 @@ const loginSteps = {
       <label class="muted"><input type="checkbox" checked style="width:auto"> Принимаю условия и даю согласие на обработку данных</label>
     </div>
     <button class="btn ghost" onclick="App.go('home')">Продолжить как гость</button></div>`,
-  sms: () => `${header('Вход', 'Код отправлен на ' + Data.user.phone)}
+  sms: () => `${header('Вход', 'Код отправлен на ' + Data.user.phone, { js: "login.step='phone'; App.refresh()" })}
     <div class="body"><div class="card">
       <div class="muted">Введите код из SMS (любые 4 цифры)</div><input maxlength="4" placeholder="••••" style="font-size:24px;text-align:center">
       <button class="btn" onclick="login.step='pin'; App.refresh()">Подтвердить</button>
       <div class="muted">Код действует 5 минут. После 5 неверных попыток вход блокируется на 30 минут.</div>
     </div></div>`,
-  pin: () => `${header('Защита входа', 'Придумайте PIN-код из 4 цифр')}
+  pin: () => `${header('Защита входа', 'Придумайте PIN-код из 4 цифр',
+    Data.user.loggedIn ? { js: "login.pin=''; login.step='phone'; App.back('profile')" } : { js: "login.pin=''; login.step='sms'; App.refresh()" })}
     <div class="body"><div class="card">
       <div class="pin">${[0, 1, 2, 3].map(i => `<i class="${i < login.pin.length ? 'f' : ''}"></i>`).join('')}</div>
       <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button onclick="pinKey('${k}')">${k}</button>`).join('')}</div>

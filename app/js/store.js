@@ -58,7 +58,9 @@ const Store = {
 function runChecks(app) {
   const debt = app.expenses || 0, income = app.income || 0;
   return {
-    passport: { ok: true, text: 'Лицо на селфи совпадает с фото в паспорте (совпадение 94%)' },
+    passport: app.photos && app.photos.front && app.photos.selfie
+      ? { ok: true, text: 'Лицо на селфи совпадает с фото в паспорте (совпадение 94%)' }
+      : { ok: false, text: 'Фото паспорта и селфи не загружены — проверьте личность в филиале' },
     tunduk:   { ok: true, text: `ФИО и ПИН подтверждены в ГРС через Тундук. Паспорт действителен до ${app.passportTill || '—'}` },
     bureau:   { ok: debt < income / 2, text: `«Ишеним»: 2 закрытых кредита без просрочек, активных — ${debt ? 1 : 0}, рейтинг ${debt < income / 2 ? 'B+' : 'C'}` },
   };
