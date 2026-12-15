@@ -34,6 +34,7 @@ mvn javafx:run
 | [`docs/SRS.md`](docs/SRS.md) | Требования к ПО (SRS v0.1): 14 функций, проверки, статусы, открытые вопросы |
 | [`design/mockups/all-screens/`](design/mockups/all-screens/) | Макеты всех экранов (вариант B «Баннер»): PNG по разделам и интерактивный `all-screens.html` |
 | [`design/mockups/variant-B/`](design/mockups/variant-B/) | Исходный выбранный вариант B и его доработка v2 |
+| [`pitch/`](pitch/) | Презентация (PPTX и PDF, 10 слайдов) и рекламный баннер 1200×628 с исходниками |
 
 ## Экраны
 

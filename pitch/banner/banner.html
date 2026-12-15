@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Баннер «Универсал Кредит». Редактируйте тексты прямо в разметке, цвета и размер — в :root.
+     PNG: откройте в Chrome и сделайте скриншот, или запустите render_banner.js (Node + Playwright). -->
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{ --w:1200px; --h:628px; --orange:#F07A0C; --yellow:#F9B21B; --navy:#0E3F7E; --white:#fff; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:var(--w);height:var(--h);overflow:hidden;font-family:Roboto,Arial,sans-serif}
+.banner{position:relative;width:100%;height:100%;background:linear-gradient(120deg,var(--yellow) 0%,var(--orange) 55%,#E4600A 100%);overflow:hidden;color:var(--white)}
+.circle{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.c1{width:700px;height:700px;right:-140px;top:-220px}.c2{width:380px;height:380px;right:260px;bottom:-250px}
+.content{position:absolute;left:64px;top:60px;width:620px}
+.tag{display:inline-block;font:600 15px Montserrat,Arial;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:8px 16px;border-radius:30px}
+h1{font:800 54px/1.05 Montserrat,Arial;margin:26px 0 18px}
+p.sub{font-size:22px;line-height:1.4;opacity:.95;max-width:500px}
+.features{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.features span{background:var(--white);color:var(--navy);font:600 15px Montserrat,Arial;padding:9px 14px;border-radius:12px}
+.cta{position:absolute;left:64px;bottom:52px;display:flex;align-items:center;gap:18px}
+.btn{background:var(--navy);font:800 20px Montserrat,Arial;padding:16px 30px;border-radius:40px}
+.cta small{font-size:16px;opacity:.9}
+.phone{position:absolute;filter:drop-shadow(0 24px 40px rgba(80,30,0,.35))}
+.p1{height:560px;right:250px;top:60px;transform:rotate(-6deg)}
+.p2{height:590px;right:40px;top:30px;transform:rotate(4deg)}
+</style></head><body>
+<div class="banner">
+  <div class="circle c1"></div><div class="circle c2"></div>
+  <div class="content">
+    <span class="tag">Скоро в App Store и Google Play</span>
+    <h1>Универсал Кредит<br>в смартфоне</h1>
+    <p class="sub">Займ онлайн за 15 минут: заявка, подпись SMS-кодом и оплата — без визита в филиал</p>
+    <div class="features"><span>Калькулятор</span><span>Онлайн-заявка</span><span>Оплата 24/7</span><span>Товары в кредит</span></div>
+  </div>
+  <div class="cta"><div class="btn">Получить кредит →</div><small>u-credit.kg</small></div>
+  <img class="phone p1" src="44.png" alt=""><img class="phone p2" src="14.png" alt="">
+</div>
+</body></html>
