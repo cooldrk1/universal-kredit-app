@@ -9,3 +9,10 @@ build/
 target/
 node_modules/
 *.log
+
+# Database files and installer
+*.db
+*.db-journal
+dist/
+*.exe
+.vscode/
