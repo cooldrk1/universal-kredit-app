@@ -29,6 +29,21 @@ jobs:
       - name: Test and build
         shell: cmd
         run: build-installer.bat
+      - name: Install the program and check that it starts
+        shell: pwsh
+        run: |
+          $setup = Start-Process (Get-ChildItem dist/*.exe).FullName -ArgumentList "/quiet" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installer failed: $($setup.ExitCode)" }
+          # No Java from the runner: the program must use its own
+          $env:JAVA_HOME = ""; $env:PATH = "$env:SystemRoot\System32"
+          $app = Start-Process "$env:ProgramFiles\UniversalKredit\UniversalKredit.exe" -PassThru
+          Start-Sleep 20
+          if ($app.HasExited) { throw "The program closed by itself: $($app.ExitCode)" }
+          if (-not (Test-Path "$env:USERPROFILE\.universalkredit\ucredit.db")) { throw "No database file" }
+          $titles = (Get-Process UniversalKredit).MainWindowTitle -join ""
+          if (-not $titles) { throw "No window" }
+          "Installed and started, window: $titles"
+          Stop-Process -Name UniversalKredit
       - uses: actions/upload-artifact@v4
         with:
           name: installer
