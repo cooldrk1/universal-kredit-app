@@ -3,17 +3,19 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="14" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ClientsController">
-    <HBox alignment="CENTER_LEFT" spacing="12">
-        <TextField fx:id="searchField" prefWidth="340" promptText="Поиск: ФИО, телефон или ПИН"/>
+<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ClientsController">
+    <TextField fx:id="searchField" promptText="Поиск: ФИО, телефон или ПИН"/>
+    <HBox alignment="CENTER_LEFT">
         <Label fx:id="countLabel" styleClass="muted"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button onAction="#onAdd" styleClass="btn, blue" text="+ Новый клиент"/>
+        <Button onAction="#onAdd" styleClass="btn, orange" text="+ Новый клиент"/>
     </HBox>
-    <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
-    <TableView fx:id="table" fixedCellSize="42" VBox.vgrow="ALWAYS"/>
+    <Label fx:id="errorLabel" maxWidth="Infinity" minHeight="-Infinity" styleClass="error" wrapText="true"/>
+    <TableView fx:id="table" fixedCellSize="56" VBox.vgrow="ALWAYS"/>
     <HBox spacing="10">
-        <Button fx:id="editButton" onAction="#onEdit" styleClass="btn, ghost" text="Изменить"/>
-        <Button fx:id="deleteButton" onAction="#onDelete" styleClass="btn, ghost, danger-text" text="Удалить"/>
+        <Button fx:id="editButton" maxWidth="Infinity" onAction="#onEdit" styleClass="btn, blue" text="Изменить"
+                HBox.hgrow="ALWAYS"/>
+        <Button fx:id="deleteButton" maxWidth="Infinity" onAction="#onDelete" styleClass="btn, ghost, danger-text"
+                text="Удалить" HBox.hgrow="ALWAYS"/>
     </HBox>
 </VBox>

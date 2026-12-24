@@ -3,19 +3,22 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="14" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoansController">
-    <HBox alignment="CENTER_LEFT" spacing="12">
-        <TextField fx:id="searchField" prefWidth="320" promptText="Поиск: клиент, договор или продукт"/>
-        <ComboBox fx:id="statusBox" prefWidth="160"/>
+<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoansController">
+    <TextField fx:id="searchField" promptText="Поиск: клиент, договор или продукт"/>
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <ComboBox fx:id="statusBox" prefWidth="140"/>
         <Label fx:id="countLabel" styleClass="muted"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button onAction="#onAdd" styleClass="btn, blue" text="+ Новый кредит"/>
+        <Button minWidth="-Infinity" onAction="#onAdd" styleClass="btn, orange" text="+ Кредит"/>
     </HBox>
-    <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
-    <TableView fx:id="table" fixedCellSize="42" VBox.vgrow="ALWAYS"/>
-    <HBox spacing="10">
-        <Button fx:id="openButton" onAction="#onOpen" styleClass="btn, blue" text="График и платежи"/>
-        <Button fx:id="editButton" onAction="#onEdit" styleClass="btn, ghost" text="Изменить"/>
-        <Button fx:id="deleteButton" onAction="#onDelete" styleClass="btn, ghost, danger-text" text="Удалить"/>
+    <Label fx:id="errorLabel" maxWidth="Infinity" minHeight="-Infinity" styleClass="error" wrapText="true"/>
+    <TableView fx:id="table" fixedCellSize="56" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="8">
+        <Button fx:id="openButton" maxWidth="Infinity" onAction="#onOpen" styleClass="btn, blue" text="Открыть"
+                HBox.hgrow="ALWAYS"/>
+        <Button fx:id="editButton" maxWidth="Infinity" onAction="#onEdit" styleClass="btn, ghost" text="Изменить"
+                HBox.hgrow="ALWAYS"/>
+        <Button fx:id="deleteButton" maxWidth="Infinity" onAction="#onDelete" styleClass="btn, ghost, danger-text"
+                text="Удалить" HBox.hgrow="ALWAYS"/>
     </HBox>
 </VBox>

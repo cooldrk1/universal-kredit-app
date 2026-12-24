@@ -2,31 +2,35 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
 
-<HBox styleClass="main" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.MainController">
-    <VBox minWidth="220" prefWidth="220" styleClass="sidebar">
-        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-logo">
-            <StackPane styleClass="logo"><Label text="УК"/></StackPane>
-            <Label styleClass="logo-name" text="Универсал&#10;Кредит"/>
-        </HBox>
-        <VBox fx:id="menu" spacing="4">
-            <Button fx:id="reportButton" maxWidth="Infinity" onAction="#showReport" styleClass="menu-item" text="Обзор"/>
-            <Button fx:id="clientsButton" maxWidth="Infinity" onAction="#showClients" styleClass="menu-item" text="Клиенты"/>
-            <Button fx:id="loansButton" maxWidth="Infinity" onAction="#showLoans" styleClass="menu-item" text="Кредиты"/>
-            <Button fx:id="calculatorButton" maxWidth="Infinity" onAction="#showCalculator" styleClass="menu-item"
-                    text="Калькулятор"/>
-            <Button fx:id="dataButton" maxWidth="Infinity" onAction="#showData" styleClass="menu-item" text="Данные"/>
-        </VBox>
-        <Region VBox.vgrow="ALWAYS"/>
-        <Label styleClass="muted" text="Вы вошли как"/>
-        <Label fx:id="userLabel" styleClass="strong"/>
-        <Button maxWidth="Infinity" onAction="#logout" styleClass="btn, ghost, logout" text="Выйти"/>
-    </VBox>
-    <VBox HBox.hgrow="ALWAYS">
-        <VBox styleClass="header">
+<VBox styleClass="phone" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.MainController">
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
+        <VBox minWidth="0" HBox.hgrow="ALWAYS">
             <Label fx:id="titleLabel" styleClass="page-title"/>
             <Label fx:id="subtitleLabel" styleClass="page-subtitle"/>
         </VBox>
-        <StackPane fx:id="content" styleClass="content" VBox.vgrow="ALWAYS"/>
-    </VBox>
-</HBox>
+        <VBox alignment="CENTER_RIGHT" minWidth="-Infinity" spacing="3">
+            <Label fx:id="userLabel" styleClass="page-subtitle"/>
+            <Button onAction="#logout" styleClass="logout" text="Выйти"/>
+        </VBox>
+    </HBox>
+    <StackPane fx:id="content" styleClass="content" VBox.vgrow="ALWAYS"/>
+    <HBox fx:id="menu" styleClass="tabbar">
+        <Button fx:id="reportButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showReport" styleClass="tab" text="Обзор" HBox.hgrow="ALWAYS">
+            <graphic><StackPane styleClass="tab-icon-box"><SVGPath content="M3 11 L12 3 L21 11 V21 H14 V15 H10 V21 H3 Z" styleClass="tab-icon"/></StackPane></graphic>
+        </Button>
+        <Button fx:id="clientsButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showClients" styleClass="tab" text="Клиенты" HBox.hgrow="ALWAYS">
+            <graphic><StackPane styleClass="tab-icon-box"><SVGPath content="M12 11 A4 4 0 1 0 12 3 A4 4 0 1 0 12 11 Z M4 21 C4 16 8 14 12 14 C16 14 20 16 20 21 Z" styleClass="tab-icon"/></StackPane></graphic>
+        </Button>
+        <Button fx:id="loansButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showLoans" styleClass="tab" text="Кредиты" HBox.hgrow="ALWAYS">
+            <graphic><StackPane styleClass="tab-icon-box"><SVGPath content="M2 5 H22 V19 H2 Z M2 9 H22 M5 15 H11" styleClass="tab-icon"/></StackPane></graphic>
+        </Button>
+        <Button fx:id="calculatorButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showCalculator" styleClass="tab" text="Расчёт" HBox.hgrow="ALWAYS">
+            <graphic><StackPane styleClass="tab-icon-box"><SVGPath content="M5 2 H19 V22 H5 Z M8 6 H16 M8 12 H9 M12 12 H13 M15 12 H16 M8 17 H9 M12 17 H13 M15 17 H16" styleClass="tab-icon"/></StackPane></graphic>
+        </Button>
+        <Button fx:id="dataButton" contentDisplay="TOP" maxWidth="Infinity" onAction="#showData" styleClass="tab" text="Данные" HBox.hgrow="ALWAYS">
+            <graphic><StackPane styleClass="tab-icon-box"><SVGPath content="M12 3 V14 M7 10 L12 15 L17 10 M4 16 V21 H20 V16" styleClass="tab-icon"/></StackPane></graphic>
+        </Button>
+    </HBox>
+</VBox>

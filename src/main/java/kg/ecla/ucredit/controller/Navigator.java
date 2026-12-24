@@ -11,8 +11,14 @@ import javafx.stage.Stage;
 import kg.ecla.ucredit.App;
 import kg.ecla.ucredit.AppContext;
 
-/** Switches between the login screen and the main window. */
+/**
+ * Switches between the login screen and the main window.
+ * The window has the shape of a phone: one column, the menu at the bottom.
+ */
 public class Navigator {
+
+    private static final double PHONE_WIDTH = 420;
+    private static final double PHONE_HEIGHT = 840;
 
     private final AppContext app;
     private final Stage stage;
@@ -20,8 +26,9 @@ public class Navigator {
     public Navigator(AppContext app, Stage stage) {
         this.app = app;
         this.stage = stage;
-        stage.setMinWidth(1000);
-        stage.setMinHeight(640);
+        stage.setMinWidth(400);
+        stage.setMaxWidth(520);
+        stage.setMinHeight(620);
     }
 
     public void showLogin() {
@@ -61,7 +68,7 @@ public class Navigator {
         stage.setTitle("Универсал Кредит");
         if (stage.getScene() == null) {
             Rectangle2D screen = Screen.getPrimary().getVisualBounds();
-            Scene scene = new Scene(root, Math.min(1240, screen.getWidth() - 40), Math.min(800, screen.getHeight() - 50));
+            Scene scene = new Scene(root, PHONE_WIDTH, Math.min(PHONE_HEIGHT, screen.getHeight() - 50));
             addStyles(scene);
             stage.setScene(scene);
         } else {

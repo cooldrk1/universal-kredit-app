@@ -3,35 +3,33 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<HBox styleClass="login" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoginController">
-    <VBox alignment="CENTER_LEFT" styleClass="login-side" HBox.hgrow="ALWAYS">
+<VBox styleClass="phone" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoginController">
+    <VBox styleClass="login-head">
         <HBox alignment="CENTER_LEFT" spacing="12">
             <StackPane styleClass="logo"><Label text="УК"/></StackPane>
-            <Label styleClass="logo-name" text="Универсал Кредит"/>
+            <Label styleClass="logo-name" text="Универсал&#10;Кредит"/>
         </HBox>
-        <Label styleClass="hero" text="Рабочее место&#10;кредитного специалиста" wrapText="true"/>
+        <Label styleClass="hero" text="Добро пожаловать!"/>
         <Label styleClass="hero-text" wrapText="true"
-               text="Клиенты, договоры, графики и платежи в одной программе. Личные данные хранятся в зашифрованном виде."/>
+               text="Клиенты, кредиты и платежи всегда под рукой. Личные данные зашифрованы."/>
     </VBox>
-    <VBox alignment="CENTER" styleClass="login-form">
-        <VBox maxWidth="360" spacing="14">
-            <Label fx:id="titleLabel" styleClass="form-title" text="Вход"/>
-            <Label fx:id="hintLabel" styleClass="muted" text="Введите логин и пароль." wrapText="true"/>
-            <VBox styleClass="field">
-                <Label text="Логин"/>
-                <TextField fx:id="usernameField"/>
-            </VBox>
-            <VBox styleClass="field">
-                <Label text="Пароль"/>
-                <PasswordField fx:id="passwordField"/>
-            </VBox>
-            <VBox fx:id="confirmBox" styleClass="field">
-                <Label text="Повторите пароль"/>
-                <PasswordField fx:id="confirmField"/>
-            </VBox>
-            <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
-            <Button fx:id="submitButton" defaultButton="true" maxWidth="Infinity" onAction="#onSubmit"
-                    styleClass="btn, orange"/>
+    <VBox styleClass="login-card">
+        <Label fx:id="titleLabel" styleClass="form-title" text="Вход"/>
+        <Label fx:id="hintLabel" minHeight="-Infinity" styleClass="muted" text="Введите логин и пароль." wrapText="true"/>
+        <VBox styleClass="field">
+            <Label text="Логин"/>
+            <TextField fx:id="usernameField"/>
         </VBox>
+        <VBox styleClass="field">
+            <Label text="Пароль"/>
+            <PasswordField fx:id="passwordField"/>
+        </VBox>
+        <VBox fx:id="confirmBox" styleClass="field">
+            <Label text="Повторите пароль"/>
+            <PasswordField fx:id="confirmField"/>
+        </VBox>
+        <Label fx:id="errorLabel" maxWidth="Infinity" minHeight="-Infinity" styleClass="error" wrapText="true"/>
+        <Button fx:id="submitButton" defaultButton="true" maxWidth="Infinity" onAction="#onSubmit"
+                styleClass="btn, orange, big"/>
     </VBox>
-</HBox>
+</VBox>

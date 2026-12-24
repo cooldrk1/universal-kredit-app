@@ -35,12 +35,9 @@ public class ClientsController {
 
     @FXML
     private void initialize() {
-        Ui.textColumn(table, "ФИО", 240, Client::fullName);
-        Ui.textColumn(table, "Телефон", 135, Client::phone);
-        Ui.textColumn(table, "ПИН", 135, Client::pin);
-        Ui.textColumn(table, "Адрес", 230, Client::address);
-        Ui.moneyColumn(table, "Доход, сом", 105, Client::income);
-        Ui.numberColumn(table, "Кредитов", 85, Client::loanCount);
+        Ui.twoLineColumn(table, "Клиент", 222, Client::fullName, client -> client.phone() + " · " + client.address());
+        Ui.moneyColumn(table, "Доход", 72, Client::income);
+        Ui.numberColumn(table, "Кредиты", 82, Client::loanCount);
         Ui.fitColumns(table);
         SortedList<Client> sorted = new SortedList<>(filtered);
         sorted.comparatorProperty().bind(table.comparatorProperty());

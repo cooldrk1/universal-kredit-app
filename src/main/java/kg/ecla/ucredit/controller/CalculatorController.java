@@ -36,12 +36,11 @@ public class CalculatorController {
     @FXML
     private void initialize() {
         Ui.show(errorLabel, false);
-        Ui.numberColumn(table, "№", 50, Installment::number);
-        Ui.dateColumn(table, "Дата", 100, Installment::dueOn);
-        Ui.moneyColumn(table, "Основной долг", 125, Installment::principal);
-        Ui.moneyColumn(table, "Проценты", 110, Installment::interest);
-        Ui.moneyColumn(table, "Платёж", 110, Installment::payment);
-        Ui.moneyColumn(table, "Остаток", 120, Installment::balance);
+        Ui.numberColumn(table, "№", 28, Installment::number);
+        Ui.dateColumn(table, "Дата", 74, Installment::dueOn);
+        Ui.moneyColumn(table, "Проценты", 68, Installment::interest);
+        Ui.moneyColumn(table, "Платёж", 70, Installment::payment);
+        Ui.moneyColumn(table, "Остаток", 78, Installment::balance);
         Ui.fitColumns(table);
         productBox.getItems().setAll(app.credit().products());
         productBox.valueProperty().addListener((obs, old, product) -> showLimits(product));

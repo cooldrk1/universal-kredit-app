@@ -44,13 +44,13 @@ public class ReportController {
         activeLabel.setText(String.valueOf(report.activeLoans()));
         leftLabel.setText(whole(report.left()));
         overdueLabel.setText(whole(report.overdue()));
-        overdueHint.setText("просрочено · кредитов: " + report.overdueLoans());
+        overdueHint.setText("просрочено, кредитов: " + report.overdueLoans());
         issuedLabel.setText(whole(report.issued()));
         averageLabel.setText(whole(report.averageLoan()));
 
-        Ui.textColumn(topTable, "Клиент", 190, Loan::clientName);
-        Ui.moneyColumn(topTable, "Осталось, сом", 125, Loan::left);
-        Ui.statusColumn(topTable, "Статус", 105, loan -> loan.status(app.credit().today()));
+        Ui.textColumn(topTable, "Клиент", 128, Loan::clientName);
+        Ui.moneyColumn(topTable, "Осталось", 104, Loan::left);
+        Ui.statusColumn(topTable, "Статус", 106, loan -> loan.status(app.credit().today()));
         Ui.fitColumns(topTable);
         topTable.setItems(FXCollections.observableArrayList(report.topDebts()));
         topTable.setOnMouseClicked(event -> {
@@ -60,10 +60,9 @@ public class ReportController {
             }
         });
 
-        Ui.textColumn(productTable, "Продукт", 245, Report.ProductLine::product);
-        Ui.numberColumn(productTable, "Кредитов", 85, Report.ProductLine::loans);
-        Ui.moneyColumn(productTable, "Выдано, сом", 115, Report.ProductLine::issued);
-        Ui.moneyColumn(productTable, "Осталось, сом", 125, Report.ProductLine::left);
+        Ui.textColumn(productTable, "Продукт", 190, Report.ProductLine::product);
+        Ui.numberColumn(productTable, "Кол.", 50, Report.ProductLine::loans);
+        Ui.moneyColumn(productTable, "Осталось", 110, Report.ProductLine::left);
         Ui.fitColumns(productTable);
         productTable.setItems(FXCollections.observableArrayList(report.products()));
 

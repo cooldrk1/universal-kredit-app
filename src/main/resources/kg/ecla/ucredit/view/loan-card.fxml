@@ -3,42 +3,43 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="14" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoanCardController">
-    <HBox alignment="CENTER_LEFT" spacing="12">
-        <Button onAction="#onBack" styleClass="btn, ghost" text="← Все кредиты"/>
-        <HBox fx:id="statusBox" alignment="CENTER_LEFT"/>
-        <Label fx:id="issuedLabel" styleClass="muted"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="payButton" onAction="#onPay" styleClass="btn, orange" text="+ Принять платёж"/>
-    </HBox>
-    <HBox spacing="14" styleClass="tiles">
-        <VBox styleClass="tile" HBox.hgrow="ALWAYS">
-            <Label fx:id="amountLabel" styleClass="tile-value"/>
-            <Label fx:id="termsLabel" styleClass="muted" wrapText="true"/>
-        </VBox>
-        <VBox styleClass="tile" HBox.hgrow="ALWAYS">
-            <Label fx:id="nextLabel" styleClass="tile-value"/>
-            <Label fx:id="nextHint" styleClass="muted"/>
-        </VBox>
-        <VBox styleClass="tile" HBox.hgrow="ALWAYS">
-            <Label fx:id="paidLabel" styleClass="tile-value"/>
-            <Label styleClass="muted" text="оплачено"/>
-        </VBox>
-        <VBox styleClass="tile" HBox.hgrow="ALWAYS">
-            <Label fx:id="leftLabel" styleClass="tile-value"/>
-            <Label styleClass="muted" text="осталось с процентами"/>
-        </VBox>
-    </HBox>
-    <HBox spacing="16" VBox.vgrow="ALWAYS">
-        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoanCardController">
+    <VBox spacing="12">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Button minWidth="-Infinity" onAction="#onBack" styleClass="btn, ghost" text="←"/>
+            <HBox fx:id="statusBox" alignment="CENTER_LEFT" minWidth="-Infinity"/>
+            <Label fx:id="issuedLabel" styleClass="muted"/>
+        </HBox>
+        <GridPane hgap="10" vgap="10">
+            <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+            <VBox styleClass="tile" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label fx:id="amountLabel" styleClass="tile-value"/>
+                <Label fx:id="termsLabel" styleClass="muted" />
+            </VBox>
+            <VBox styleClass="tile" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label fx:id="nextLabel" styleClass="tile-value"/>
+                <Label fx:id="nextHint" styleClass="muted" />
+            </VBox>
+            <VBox styleClass="tile" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label fx:id="paidLabel" styleClass="tile-value"/>
+                <Label  styleClass="muted" text="оплачено"/>
+            </VBox>
+            <VBox styleClass="tile" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label fx:id="leftLabel" styleClass="tile-value"/>
+                <Label  styleClass="muted" text="осталось с процентами"/>
+            </VBox>
+        </GridPane>
+        <Button fx:id="payButton" maxWidth="Infinity" onAction="#onPay" styleClass="btn, orange, big"
+                text="Принять платёж"/>
+        <VBox styleClass="card">
             <Label styleClass="card-title" text="График платежей"/>
-            <TableView fx:id="scheduleTable" fixedCellSize="36" VBox.vgrow="ALWAYS"/>
+            <TableView fx:id="scheduleTable" styleClass="table-view, dense" fixedCellSize="36" minHeight="326" prefHeight="326"/>
         </VBox>
-        <VBox minWidth="300" prefWidth="300" styleClass="card">
+        <VBox styleClass="card">
             <Label styleClass="card-title" text="Платежи"/>
-            <TableView fx:id="paymentTable" fixedCellSize="36" VBox.vgrow="ALWAYS"/>
-            <Button fx:id="deletePaymentButton" onAction="#onDeletePayment" styleClass="btn, ghost, danger-text"
-                    text="Удалить платёж"/>
+            <TableView fx:id="paymentTable" fixedCellSize="36" minHeight="218" prefHeight="218"/>
+            <Button fx:id="deletePaymentButton" maxWidth="Infinity" onAction="#onDeletePayment"
+                    styleClass="btn, ghost, danger-text" text="Удалить платёж"/>
         </VBox>
-    </HBox>
-</VBox>
+    </VBox>
+</ScrollPane>

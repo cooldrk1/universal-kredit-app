@@ -43,14 +43,10 @@ public class LoansController {
 
     @FXML
     private void initialize() {
-        Ui.textColumn(table, "Договор", 130, Loan::contractNo);
-        Ui.textColumn(table, "Клиент", 180, Loan::clientName);
-        Ui.textColumn(table, "Продукт", 165, loan -> loan.product().name());
-        Ui.moneyColumn(table, "Сумма, сом", 92, Loan::amount);
-        Ui.numberColumn(table, "Срок", 60, Loan::months);
-        Ui.dateColumn(table, "Выдан", 103, Loan::issuedOn);
-        Ui.moneyColumn(table, "Осталось, сом", 115, Loan::left);
-        Ui.statusColumn(table, "Статус", 115, this::status);
+        Ui.twoLineColumn(table, "Клиент", 162, Loan::clientName,
+                loan -> loan.contractNo() + " · " + loan.product().name());
+        Ui.moneyColumn(table, "Осталось", 104, Loan::left);
+        Ui.statusColumn(table, "Статус", 108, this::status);
         Ui.fitColumns(table);
         SortedList<Loan> sorted = new SortedList<>(filtered);
         sorted.comparatorProperty().bind(table.comparatorProperty());

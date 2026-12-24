@@ -61,7 +61,7 @@ public class LoanCardController {
         });
         if (status == LoanStatus.OVERDUE) {
             nextLabel.setText(Money.format(loan.overdue(today)));
-            nextHint.setText("просрочено · дней: " + loan.overdueDays(today));
+            nextHint.setText("просрочено, дней: " + loan.overdueDays(today));
             nextLabel.getStyleClass().add("danger-text");
         }
         payButton.setDisable(status == LoanStatus.CLOSED);
@@ -70,12 +70,11 @@ public class LoanCardController {
     }
 
     private void fillSchedule(LocalDate today) {
-        Ui.numberColumn(scheduleTable, "№", 45, Installment::number);
-        Ui.dateColumn(scheduleTable, "Дата", 90, Installment::dueOn);
-        Ui.moneyColumn(scheduleTable, "Основной долг", 115, Installment::principal);
-        Ui.moneyColumn(scheduleTable, "Проценты", 95, Installment::interest);
-        Ui.moneyColumn(scheduleTable, "Платёж", 95, Installment::payment);
-        Ui.moneyColumn(scheduleTable, "Остаток", 105, Installment::balance);
+        Ui.numberColumn(scheduleTable, "№", 28, Installment::number);
+        Ui.dateColumn(scheduleTable, "Дата", 74, Installment::dueOn);
+        Ui.moneyColumn(scheduleTable, "Проценты", 68, Installment::interest);
+        Ui.moneyColumn(scheduleTable, "Платёж", 70, Installment::payment);
+        Ui.moneyColumn(scheduleTable, "Остаток", 78, Installment::balance);
         Ui.fitColumns(scheduleTable);
         scheduleTable.setRowFactory(t -> new TableRow<>() {
             @Override

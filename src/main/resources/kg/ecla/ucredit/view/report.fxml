@@ -4,49 +4,49 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" styleClass="scroll" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ReportController">
-    <VBox spacing="16">
-        <HBox spacing="14" styleClass="tiles">
-            <VBox styleClass="tile" HBox.hgrow="ALWAYS">
-                <Label fx:id="clientsLabel" styleClass="tile-value"/>
-                <Label styleClass="muted" text="клиентов"/>
-            </VBox>
-            <VBox styleClass="tile" HBox.hgrow="ALWAYS">
-                <Label fx:id="activeLabel" styleClass="tile-value"/>
-                <Label styleClass="muted" text="открытых кредитов"/>
-            </VBox>
-            <VBox styleClass="tile" HBox.hgrow="ALWAYS">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ReportController">
+    <VBox spacing="12">
+        <GridPane hgap="10" vgap="10">
+            <columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints>
+            <VBox styleClass="tile" GridPane.columnIndex="0" GridPane.rowIndex="0">
                 <Label fx:id="leftLabel" styleClass="tile-value"/>
-                <Label styleClass="muted" text="осталось выплатить"/>
+                <Label  styleClass="muted" text="осталось выплатить"/>
             </VBox>
-            <VBox styleClass="tile" HBox.hgrow="ALWAYS">
+            <VBox styleClass="tile" GridPane.columnIndex="1" GridPane.rowIndex="0">
                 <Label fx:id="overdueLabel" styleClass="tile-value, danger-text"/>
-                <Label fx:id="overdueHint" styleClass="muted"/>
+                <Label fx:id="overdueHint" styleClass="muted" />
             </VBox>
-        </HBox>
-        <HBox spacing="16">
-            <VBox styleClass="card" HBox.hgrow="ALWAYS">
-                <Label styleClass="card-title" text="Платежи по месяцам, тыс. сом"/>
-                <BarChart fx:id="chart" animated="false" legendVisible="false" minHeight="210" prefHeight="210" prefWidth="400">
-                    <xAxis><CategoryAxis animated="false"/></xAxis>
-                    <yAxis><NumberAxis animated="false" minorTickVisible="false"/></yAxis>
-                </BarChart>
+            <VBox styleClass="tile" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label fx:id="clientsLabel" styleClass="tile-value"/>
+                <Label  styleClass="muted" text="клиентов"/>
             </VBox>
-            <VBox minWidth="470" styleClass="card">
-                <Label styleClass="card-title" text="Пять самых больших остатков"/>
-                <TableView fx:id="topTable" fixedCellSize="38" prefHeight="232" prefWidth="430"/>
+            <VBox styleClass="tile" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label fx:id="activeLabel" styleClass="tile-value"/>
+                <Label  styleClass="muted" text="открытых кредитов"/>
             </VBox>
-        </HBox>
+        </GridPane>
         <VBox styleClass="card">
-            <HBox alignment="BASELINE_LEFT" spacing="6">
-                <Label styleClass="card-title" text="Кредиты по продуктам"/>
-                <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="card-title" text="Платежи по месяцам, тыс. сом"/>
+            <BarChart fx:id="chart" animated="false" legendVisible="false" minHeight="180" prefHeight="180" prefWidth="300">
+                <xAxis><CategoryAxis animated="false"/></xAxis>
+                <yAxis><NumberAxis animated="false" minorTickVisible="false"/></yAxis>
+            </BarChart>
+        </VBox>
+        <VBox styleClass="card">
+            <Label styleClass="card-title" text="Пять самых больших остатков"/>
+            <TableView fx:id="topTable" fixedCellSize="38" minHeight="230" prefHeight="230"/>
+        </VBox>
+        <VBox styleClass="card">
+            <Label styleClass="card-title" text="Кредиты по продуктам"/>
+            <TableView fx:id="productTable" fixedCellSize="38" minHeight="344" prefHeight="344"/>
+            <HBox spacing="6">
                 <Label styleClass="muted" text="Выдано всего:"/>
                 <Label fx:id="issuedLabel" styleClass="strong"/>
-                <Label styleClass="muted" text="  Средний кредит:"/>
+            </HBox>
+            <HBox spacing="6">
+                <Label styleClass="muted" text="Средний кредит:"/>
                 <Label fx:id="averageLabel" styleClass="strong"/>
             </HBox>
-            <TableView fx:id="productTable" fixedCellSize="38" prefHeight="344"/>
         </VBox>
     </VBox>
 </ScrollPane>

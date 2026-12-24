@@ -3,26 +3,26 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="16" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.DataController">
+<VBox spacing="12" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.DataController">
     <Label fx:id="messageLabel" maxWidth="Infinity" styleClass="success" wrapText="true"/>
     <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
     <VBox styleClass="card">
         <Label styleClass="card-title" text="Резервная копия"/>
-        <Label wrapText="true"
+        <Label minHeight="-Infinity" wrapText="true"
                text="Сохраняет все данные в один файл. Личные данные в нём остаются зашифрованными. Храните копию на флешке или другом компьютере."/>
-        <Button onAction="#onBackup" styleClass="btn, blue" text="Сохранить копию…"/>
+        <Button onAction="#onBackup" maxWidth="Infinity" styleClass="btn, blue" text="Сохранить копию…"/>
     </VBox>
     <VBox styleClass="card">
         <Label styleClass="card-title" text="Восстановление"/>
-        <Label wrapText="true"
+        <Label minHeight="-Infinity" wrapText="true"
                text="Заменяет текущие данные данными из копии. Потом нужно войти с тем логином и паролем, которые были при её создании."/>
-        <Button onAction="#onRestore" styleClass="btn, ghost" text="Восстановить из копии…"/>
+        <Button onAction="#onRestore" maxWidth="Infinity" styleClass="btn, ghost" text="Восстановить из копии…"/>
     </VBox>
     <VBox fx:id="demoCard" styleClass="card">
         <Label styleClass="card-title" text="Примеры"/>
-        <Label text="База пустая. Можно добавить 8 вымышленных клиентов с кредитами и платежами." wrapText="true"/>
-        <Button onAction="#onDemo" styleClass="btn, ghost" text="Добавить примеры"/>
+        <Label text="База пустая. Можно добавить 8 вымышленных клиентов с кредитами и платежами." minHeight="-Infinity" wrapText="true"/>
+        <Button onAction="#onDemo" maxWidth="Infinity" styleClass="btn, ghost" text="Добавить примеры"/>
     </VBox>
-    <Label styleClass="muted" wrapText="true"
+    <Label minHeight="-Infinity" styleClass="muted" wrapText="true"
            text="Если забыть пароль, данные восстановить нельзя: ключ шифрования получается только из пароля."/>
 </VBox>

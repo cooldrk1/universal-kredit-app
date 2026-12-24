@@ -6,12 +6,14 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.function.Function;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 import kg.ecla.ucredit.model.LoanStatus;
 import kg.ecla.ucredit.service.Money;
@@ -22,7 +24,7 @@ final class Ui {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
-    private static final double SCROLL_BAR = 24;
+    private static final double SCROLL_BAR = 16;
 
     private Ui() {
     }
@@ -86,6 +88,32 @@ final class Ui {
 
     static <T> void textColumn(TableView<T> table, String title, double width, Function<T, String> value) {
         column(table, title, width, value, text -> text, "text-column");
+    }
+
+    /** A cell with two lines, as in mobile lists: the main text and a grey explanation under it. */
+    static <T> void twoLineColumn(TableView<T> table, String title, double width,
+                                  Function<T, String> main, Function<T, String> details) {
+        TableColumn<T, String> column = new TableColumn<>(title);
+        column.setPrefWidth(width);
+        column.setCellValueFactory(row -> new SimpleObjectProperty<>(main.apply(row.getValue())));
+        column.setCellFactory(c -> new TableCell<>() {
+            @Override
+            protected void updateItem(String text, boolean empty) {
+                super.updateItem(text, empty);
+                if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                    return;
+                }
+                Label first = new Label(text);
+                first.getStyleClass().add("strong");
+                Label second = new Label(details.apply(getTableRow().getItem()));
+                second.getStyleClass().add("muted");
+                VBox lines = new VBox(first, second);
+                lines.setAlignment(Pos.CENTER_LEFT);
+                setGraphic(lines);
+            }
+        });
+        table.getColumns().add(column);
     }
 
     static <T> void dateColumn(TableView<T> table, String title, double width, Function<T, LocalDate> value) {

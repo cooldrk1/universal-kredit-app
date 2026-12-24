@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefWidth="460" styleClass="form" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ClientFormController">
+<VBox prefWidth="390" styleClass="form" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ClientFormController">
     <Label fx:id="titleLabel" styleClass="form-title"/>
     <VBox styleClass="field">
         <Label text="ФИО"/>

@@ -3,35 +3,46 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<HBox spacing="16" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.CalculatorController">
-    <VBox maxHeight="-Infinity" minWidth="330" prefWidth="330" styleClass="card, calculator">
-        <VBox styleClass="field">
-            <Label text="Продукт"/>
-            <ComboBox fx:id="productBox" maxWidth="Infinity"/>
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.CalculatorController">
+    <VBox spacing="12">
+        <VBox styleClass="card, calculator">
+            <VBox styleClass="field">
+                <Label text="Продукт"/>
+                <ComboBox fx:id="productBox" maxWidth="Infinity"/>
+            </VBox>
+            <Label fx:id="limitsLabel" minHeight="-Infinity" styleClass="muted" wrapText="true"/>
+            <HBox spacing="10">
+                <VBox styleClass="field" HBox.hgrow="ALWAYS">
+                    <Label text="Сумма, сом"/>
+                    <TextField fx:id="amountField" onAction="#onCalculate" prefWidth="100" text="150 000"/>
+                </VBox>
+                <VBox styleClass="field" HBox.hgrow="ALWAYS">
+                    <Label text="Срок, месяцев"/>
+                    <TextField fx:id="monthsField" onAction="#onCalculate" prefWidth="100" text="12"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="errorLabel" maxWidth="Infinity" minHeight="-Infinity" styleClass="error" wrapText="true"/>
+            <Button maxWidth="Infinity" onAction="#onCalculate" styleClass="btn, orange, big" text="Рассчитать"/>
+            <VBox styleClass="result">
+                <Label text="Платёж в месяц"/>
+                <Label fx:id="paymentLabel" styleClass="result-value"/>
+                <HBox>
+                    <VBox HBox.hgrow="ALWAYS">
+                        <Label text="Переплата"/>
+                        <Label fx:id="overpayLabel" styleClass="result-small"/>
+                    </VBox>
+                    <VBox>
+                        <Label text="Всего к выплате"/>
+                        <Label fx:id="totalLabel" styleClass="result-small"/>
+                    </VBox>
+                </HBox>
+            </VBox>
         </VBox>
-        <Label fx:id="limitsLabel" styleClass="muted" wrapText="true"/>
-        <VBox styleClass="field">
-            <Label text="Сумма, сом"/>
-            <TextField fx:id="amountField" onAction="#onCalculate" text="150 000"/>
-        </VBox>
-        <VBox styleClass="field">
-            <Label text="Срок, месяцев"/>
-            <TextField fx:id="monthsField" onAction="#onCalculate" text="12"/>
-        </VBox>
-        <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
-        <Button maxWidth="Infinity" onAction="#onCalculate" styleClass="btn, orange" text="Рассчитать"/>
-        <VBox styleClass="result">
-            <Label text="Платёж в месяц"/>
-            <Label fx:id="paymentLabel" styleClass="result-value"/>
-            <Label text="Переплата"/>
-            <Label fx:id="overpayLabel" styleClass="result-small"/>
-            <Label text="Всего к выплате"/>
-            <Label fx:id="totalLabel" styleClass="result-small"/>
+        <VBox styleClass="card">
+            <Label styleClass="card-title" text="График платежей"/>
+            <TableView fx:id="table" styleClass="table-view, dense" fixedCellSize="36" minHeight="326" prefHeight="326"/>
+            <Label minHeight="-Infinity" styleClass="muted" wrapText="true"
+                   text="Предварительный расчёт. Точные условия — после рассмотрения заявки."/>
         </VBox>
     </VBox>
-    <VBox styleClass="card" HBox.hgrow="ALWAYS">
-        <Label styleClass="card-title" text="График платежей"/>
-        <TableView fx:id="table" fixedCellSize="36" VBox.vgrow="ALWAYS"/>
-        <Label styleClass="muted" text="Предварительный расчёт. Точные условия — после рассмотрения заявки."/>
-    </VBox>
-</HBox>
+</ScrollPane>
