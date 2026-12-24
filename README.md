@@ -8,6 +8,8 @@
 |---|---|---|---|
 | ![Главная](docs/screenshots/home.png) | ![Заявка](docs/screenshots/a1.png) | ![Решение](docs/screenshots/approved.png) | ![Кабинет](docs/screenshots/staff.png) |
 
+- **Видео:** https://youtu.be/cK6oMuXNITk
+- **Установщик для Windows:** [Release v1.1.0](https://github.com/cooldrk1/universal-kredit-app/releases/tag/v1.1.0)
 - **Руководство пользователя:** [docs/USER_GUIDE.pdf](docs/USER_GUIDE.pdf)
 - **Слайды:** [docs/PRESENTATION.pdf](docs/PRESENTATION.pdf)
 
