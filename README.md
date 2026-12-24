@@ -4,11 +4,11 @@
 
 Учебный проект курса Java Programming Language (E|C LA, Fall 2026). Проект не связан с компанией «Универсал Кредит» официально; все клиенты в примерах вымышлены.
 
-![Обзор](docs/screenshots/report.png)
+Окно выглядит как мобильное приложение: одна колонка и меню внизу. Устанавливается программа на Windows.
 
-| Клиенты | Договор и график |
-|---|---|
-| ![Клиенты](docs/screenshots/clients.png) | ![Договор](docs/screenshots/loan.png) |
+| Обзор | Клиенты | Кредиты | Договор |
+|---|---|---|---|
+| ![Обзор](docs/screenshots/report.png) | ![Клиенты](docs/screenshots/clients.png) | ![Кредиты](docs/screenshots/loans.png) | ![Договор](docs/screenshots/loan.png) |
 
 - **Установка:** скачайте `UniversalKredit-1.0.0.exe` со страницы [Releases](https://github.com/cooldrk1/universal-kredit-app/releases). Java не нужна.
 - **Руководство пользователя:** [docs/USER_GUIDE.pdf](docs/USER_GUIDE.pdf)
