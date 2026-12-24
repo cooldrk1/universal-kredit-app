@@ -42,7 +42,7 @@
 build-installer.bat
 ```
 
-Готовый файл: `dist\UniversalKredit-1.0.0.exe`. То же самое делает GitHub Actions ([release.yml](.github/workflows/release.yml)): тег `v1.0.0` собирает установщик и публикует Release.
+Готовый файл: `dist\UniversalKredit-1.0.0.exe`. То же самое делает GitHub Actions ([release.yml](../.github/workflows/release.yml)): тег `v1.0.0` собирает установщик и публикует Release.
 
 Установленная программа хранит данные в `C:\Users\<имя>\.universalkredit\ucredit.db`.
 
@@ -91,4 +91,4 @@ src/main/resources/kg/ecla/ucredit/   FXML, стили, шрифты
 
 Требования, макеты и презентация идеи лежат в корне репозитория: `docs/SRS.md`, `design/`, `pitch/`. Команды выполняйте в папке `officer`.
 
-Использование AI описано в [AI_LOG.md](AI_LOG.md).
+Использование AI описано в [AI_LOG.md](../AI_LOG.md).
