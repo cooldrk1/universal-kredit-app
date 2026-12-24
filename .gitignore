@@ -16,3 +16,8 @@ node_modules/
 dist/
 *.exe
 .vscode/
+
+# Android
+*.apk
+android/build/
+*.jks

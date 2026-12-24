@@ -10,6 +10,7 @@
 
 - **Видео:** https://youtu.be/cK6oMuXNITk
 - **Установщик для Windows:** [Release v1.1.0](https://github.com/cooldrk1/universal-kredit-app/releases/tag/v1.1.0)
+- **Android:** `UniversalKredit-1.1.0.apk` на той же странице. Код в папке [`android`](android), экраны общие с настольной версией
 - **Руководство пользователя:** [docs/USER_GUIDE.pdf](docs/USER_GUIDE.pdf)
 - **Слайды:** [docs/PRESENTATION.pdf](docs/PRESENTATION.pdf)
 
