@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoansController">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <TextField fx:id="searchField" prefWidth="320" promptText="Поиск: клиент, договор или продукт"/>
+        <ComboBox fx:id="statusBox" prefWidth="160"/>
+        <Label fx:id="countLabel" styleClass="muted"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onAdd" styleClass="btn, blue" text="+ Новый кредит"/>
+    </HBox>
+    <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
+    <TableView fx:id="table" fixedCellSize="42" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="10">
+        <Button fx:id="openButton" onAction="#onOpen" styleClass="btn, blue" text="График и платежи"/>
+        <Button fx:id="editButton" onAction="#onEdit" styleClass="btn, ghost" text="Изменить"/>
+        <Button fx:id="deleteButton" onAction="#onDelete" styleClass="btn, ghost, danger-text" text="Удалить"/>
+    </HBox>
+</VBox>

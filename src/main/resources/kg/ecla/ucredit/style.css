@@ -1,0 +1,117 @@
+/* Variant B of the mockups: orange header, blue buttons, white cards */
+.root {
+    -orange: #f7a823; -orange2: #ee7d16; -blue: #0f3f86; -bg: #f2f5fa; -text: #1b2a44; -muted: #66738a;
+    -line: #dde3ec; -soft: #eef4fd; -danger: #c62828;
+    -fx-font-family: "Roboto";
+    -fx-font-size: 14px;
+    -fx-accent: -blue;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-color: -bg;
+}
+.label { -fx-text-fill: -text; }
+.muted { -fx-text-fill: -muted; -fx-font-size: 13px; }
+.strong { -fx-font-weight: bold; }
+.label.danger-text, .btn.danger-text { -fx-text-fill: -danger; }
+
+/* Login */
+.login-side { -fx-background-color: linear-gradient(to bottom right, -orange, -orange2); -fx-padding: 60; -fx-spacing: 26; }
+.login-side .label { -fx-text-fill: white; }
+.hero { -fx-font-family: "Montserrat ExtraBold"; -fx-font-size: 38px; }
+.hero-text { -fx-font-size: 16px; -fx-max-width: 440px; -fx-line-spacing: 4px; }
+.login-form { -fx-background-color: white; -fx-pref-width: 480px; -fx-min-width: 440px; -fx-padding: 40; }
+.logo { -fx-background-color: -blue; -fx-background-radius: 12px; -fx-min-width: 42px; -fx-min-height: 42px; -fx-max-height: 42px; }
+.logo .label { -fx-font-family: "Montserrat ExtraBold"; -fx-text-fill: white; -fx-font-size: 16px; }
+.logo-name { -fx-font-family: "Montserrat"; -fx-font-weight: bold; -fx-font-size: 16px; }
+
+/* Frame */
+.sidebar { -fx-background-color: white; -fx-border-color: transparent -line transparent transparent; -fx-padding: 20 16 18 16; }
+.sidebar-logo { -fx-padding: 0 0 26 4; }
+.sidebar .logo-name { -fx-text-fill: -blue; }
+.menu-item { -fx-background-color: transparent; -fx-background-radius: 12px; -fx-alignment: center-left; -fx-text-fill: -text; -fx-font-size: 15px; -fx-padding: 11 14 11 14; -fx-cursor: hand; }
+.menu-item:hover, .menu-item:focused { -fx-background-color: -soft; }
+.menu-item.active { -fx-background-color: -blue; -fx-text-fill: white; -fx-font-weight: bold; }
+.logout { -fx-translate-y: 8px; }
+.header { -fx-background-color: linear-gradient(to right, -orange, -orange2); -fx-padding: 20 26 20 26; -fx-spacing: 2; }
+.page-title { -fx-font-family: "Montserrat"; -fx-font-weight: bold; -fx-font-size: 25px; -fx-text-fill: white; }
+.page-subtitle { -fx-text-fill: white; }
+.content { -fx-padding: 20 26 22 26; }
+.scroll { -fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0; }
+.scroll > .viewport { -fx-background-color: transparent; }
+
+/* Cards */
+.card, .tile { -fx-background-color: -line, white; -fx-background-insets: 0, 1; -fx-background-radius: 16px, 15px; -fx-padding: 18; -fx-spacing: 12; }
+.tile { -fx-spacing: 2; -fx-padding: 15 18 15 18; -fx-pref-width: 150px; }
+.tile-value { -fx-font-family: "Montserrat"; -fx-font-weight: bold; -fx-font-size: 20px; -fx-text-fill: -blue; }
+.card-title { -fx-font-family: "Montserrat"; -fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: -blue; }
+.badge { -fx-background-radius: 9px; -fx-padding: 3 10 3 10; -fx-font-size: 12px; -fx-font-weight: bold; }
+.badge.active { -fx-background-color: #fff3e2; -fx-text-fill: #a85200; }
+.badge.overdue { -fx-background-color: #fde8e8; -fx-text-fill: -danger; }
+.badge.closed { -fx-background-color: #e4f5ea; -fx-text-fill: #17703f; }
+
+/* Messages */
+.error, .success, .info { -fx-background-radius: 10px; -fx-padding: 10 14 10 14; }
+.error { -fx-background-color: #fde8e8; -fx-text-fill: #a31f1f; }
+.success { -fx-background-color: #e4f5ea; -fx-text-fill: #17703f; }
+.info { -fx-background-color: -soft; -fx-text-fill: -blue; }
+
+/* Buttons */
+.btn { -fx-background-radius: 12px; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 18 10 18; -fx-cursor: hand; }
+.btn.blue { -fx-background-color: -blue; -fx-text-fill: white; }
+.btn.blue:hover, .btn.blue:focused { -fx-background-color: #0b2f66; }
+.btn.orange { -fx-background-color: linear-gradient(to right, -orange, -orange2); -fx-text-fill: #1b2a44; }
+.btn.orange:hover, .btn.orange:focused { -fx-background-color: linear-gradient(to right, #ea9a12, #dc6d08); }
+.btn.ghost { -fx-background-color: -line, white; -fx-background-insets: 0, 1; -fx-background-radius: 12px, 11px; -fx-text-fill: -blue; }
+.btn.ghost:hover, .btn.ghost:focused { -fx-background-color: -blue, -soft; }
+.btn:disabled { -fx-opacity: 0.45; }
+.hyperlink { -fx-text-fill: -blue; -fx-border-color: transparent; -fx-padding: 0; -fx-underline: true; }
+
+/* Forms */
+.form { -fx-background-color: white; -fx-padding: 26; -fx-spacing: 13; }
+.form-title { -fx-font-family: "Montserrat"; -fx-font-weight: bold; -fx-font-size: 23px; -fx-text-fill: -blue; }
+.field { -fx-spacing: 5; }
+.field > .label { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -muted; }
+.text-field, .combo-box, .date-picker { -fx-background-color: -line, white; -fx-background-insets: 0, 1; -fx-background-radius: 11px, 10px; -fx-min-height: 40px; -fx-font-size: 14px; -fx-text-fill: -text; -fx-prompt-text-fill: #8a95a8; }
+.text-field { -fx-padding: 9 13 9 13; }
+.text-field:focused, .combo-box:focused, .date-picker:focused { -fx-background-color: -orange2, white; -fx-background-insets: 0, 2; }
+.combo-box > .list-cell { -fx-padding: 0 12 0 12; -fx-text-fill: -text; -fx-background-color: transparent; }
+.combo-box > .arrow-button, .date-picker > .arrow-button { -fx-background-color: transparent; }
+.date-picker > .text-field { -fx-background-color: transparent; }
+.combo-box-popup > .list-view { -fx-background-color: -line, white; -fx-background-insets: 0, 1; }
+.combo-box-popup .list-cell { -fx-background-color: white; -fx-text-fill: -text; -fx-padding: 8 12 8 12; }
+.combo-box-popup .list-cell:filled:hover, .combo-box-popup .list-cell:filled:selected { -fx-background-color: -soft; -fx-text-fill: -blue; }
+.calculator .result { -fx-background-color: -blue; -fx-background-radius: 14px; -fx-padding: 16; -fx-spacing: 1; }
+.calculator .result .label { -fx-text-fill: #c9d6ee; }
+.calculator .result .result-value { -fx-text-fill: white; -fx-font-family: "Montserrat"; -fx-font-weight: bold; -fx-font-size: 25px; -fx-padding: 0 0 8 0; }
+.calculator .result .result-small { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 0 0 6 0; }
+
+/* Tables */
+.table-view { -fx-background-color: -line, white; -fx-background-insets: 0, 1; -fx-background-radius: 12px, 11px; -fx-padding: 1; }
+.table-view .column-header-background { -fx-background-color: #f7f9fc; -fx-background-radius: 11px 11px 0 0; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-size: 36px; }
+.table-view .column-header .label { -fx-text-fill: -muted; -fx-font-size: 12px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-padding: 0 8 0 8; }
+.table-row-cell { -fx-background-color: -line, white; -fx-background-insets: 0, 0 0 1 0; }
+.table-row-cell:empty { -fx-background-color: white; }
+.table-row-cell:filled:hover { -fx-background-color: -line, #f7f9fc; }
+.table-row-cell.paid { -fx-background-color: -line, #edf8f1; }
+.table-row-cell.late { -fx-background-color: -line, #fdeeee; }
+.table-row-cell:filled:selected { -fx-background-color: -line, #dce8fb; }
+.table-cell { -fx-text-fill: -text; -fx-alignment: center-left; -fx-padding: 0 8 0 8; -fx-border-color: transparent; }
+.number-column.table-cell { -fx-alignment: center-right; }
+.table-view .column-header.number-column .label { -fx-alignment: center-right; }
+.table-view .placeholder .label { -fx-text-fill: -muted; }
+
+/* Chart */
+.chart { -fx-padding: 0; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -line; -fx-stroke-dash-array: null; }
+.axis { -fx-tick-label-fill: -muted; -fx-font-size: 12px; }
+.default-color0.chart-bar { -fx-background-color: -blue; -fx-background-radius: 6px 6px 0 0; }
+
+/* Dialogs */
+.dialog-pane { -fx-background-color: white; -fx-pref-width: 440px; }
+.dialog-pane > .content.label { -fx-padding: 24 24 12 24; -fx-wrap-text: true; }
+.dialog-pane > .button-bar > .container { -fx-padding: 12 24 20 24; }
+.dialog-pane .button { -fx-background-color: -line, white; -fx-background-insets: 0, 1; -fx-background-radius: 12px, 11px; -fx-text-fill: -blue; -fx-font-weight: bold; -fx-padding: 9 18 9 18; }
+.dialog-pane .button:default { -fx-background-color: -blue; -fx-background-insets: 0; -fx-text-fill: white; }

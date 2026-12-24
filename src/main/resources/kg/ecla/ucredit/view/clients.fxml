@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ClientsController">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <TextField fx:id="searchField" prefWidth="340" promptText="Поиск: ФИО, телефон или ПИН"/>
+        <Label fx:id="countLabel" styleClass="muted"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onAdd" styleClass="btn, blue" text="+ Новый клиент"/>
+    </HBox>
+    <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
+    <TableView fx:id="table" fixedCellSize="42" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="10">
+        <Button fx:id="editButton" onAction="#onEdit" styleClass="btn, ghost" text="Изменить"/>
+        <Button fx:id="deleteButton" onAction="#onDelete" styleClass="btn, ghost, danger-text" text="Удалить"/>
+    </HBox>
+</VBox>

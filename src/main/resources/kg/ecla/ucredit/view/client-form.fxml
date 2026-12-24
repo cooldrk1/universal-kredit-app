@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="460" styleClass="form" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.ClientFormController">
+    <Label fx:id="titleLabel" styleClass="form-title"/>
+    <VBox styleClass="field">
+        <Label text="ФИО"/>
+        <TextField fx:id="nameField" promptText="Асанова Айгуль Маратовна"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Телефон"/>
+        <TextField fx:id="phoneField" promptText="+996 700 123 456"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="ПИН (14 цифр)"/>
+        <TextField fx:id="pinField" promptText="21503199000123"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Адрес"/>
+        <TextField fx:id="addressField" promptText="г. Кант, ул. Ленина 12"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Доход в месяц, сом"/>
+        <TextField fx:id="incomeField" promptText="65000"/>
+    </VBox>
+    <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button cancelButton="true" onAction="#onCancel" styleClass="btn, ghost" text="Отмена"/>
+        <Button defaultButton="true" onAction="#onSave" styleClass="btn, blue" text="Сохранить"/>
+    </HBox>
+</VBox>

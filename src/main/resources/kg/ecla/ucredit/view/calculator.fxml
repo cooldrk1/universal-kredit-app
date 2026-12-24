@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="16" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.CalculatorController">
+    <VBox maxHeight="-Infinity" minWidth="330" prefWidth="330" styleClass="card, calculator">
+        <VBox styleClass="field">
+            <Label text="Продукт"/>
+            <ComboBox fx:id="productBox" maxWidth="Infinity"/>
+        </VBox>
+        <Label fx:id="limitsLabel" styleClass="muted" wrapText="true"/>
+        <VBox styleClass="field">
+            <Label text="Сумма, сом"/>
+            <TextField fx:id="amountField" onAction="#onCalculate" text="150 000"/>
+        </VBox>
+        <VBox styleClass="field">
+            <Label text="Срок, месяцев"/>
+            <TextField fx:id="monthsField" onAction="#onCalculate" text="12"/>
+        </VBox>
+        <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
+        <Button maxWidth="Infinity" onAction="#onCalculate" styleClass="btn, orange" text="Рассчитать"/>
+        <VBox styleClass="result">
+            <Label text="Платёж в месяц"/>
+            <Label fx:id="paymentLabel" styleClass="result-value"/>
+            <Label text="Переплата"/>
+            <Label fx:id="overpayLabel" styleClass="result-small"/>
+            <Label text="Всего к выплате"/>
+            <Label fx:id="totalLabel" styleClass="result-small"/>
+        </VBox>
+    </VBox>
+    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+        <Label styleClass="card-title" text="График платежей"/>
+        <TableView fx:id="table" fixedCellSize="36" VBox.vgrow="ALWAYS"/>
+        <Label styleClass="muted" text="Предварительный расчёт. Точные условия — после рассмотрения заявки."/>
+    </VBox>
+</HBox>

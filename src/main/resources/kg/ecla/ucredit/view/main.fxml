@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox styleClass="main" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.MainController">
+    <VBox minWidth="220" prefWidth="220" styleClass="sidebar">
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="sidebar-logo">
+            <StackPane styleClass="logo"><Label text="УК"/></StackPane>
+            <Label styleClass="logo-name" text="Универсал&#10;Кредит"/>
+        </HBox>
+        <VBox fx:id="menu" spacing="4">
+            <Button fx:id="reportButton" maxWidth="Infinity" onAction="#showReport" styleClass="menu-item" text="Обзор"/>
+            <Button fx:id="clientsButton" maxWidth="Infinity" onAction="#showClients" styleClass="menu-item" text="Клиенты"/>
+            <Button fx:id="loansButton" maxWidth="Infinity" onAction="#showLoans" styleClass="menu-item" text="Кредиты"/>
+            <Button fx:id="calculatorButton" maxWidth="Infinity" onAction="#showCalculator" styleClass="menu-item"
+                    text="Калькулятор"/>
+            <Button fx:id="dataButton" maxWidth="Infinity" onAction="#showData" styleClass="menu-item" text="Данные"/>
+        </VBox>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label styleClass="muted" text="Вы вошли как"/>
+        <Label fx:id="userLabel" styleClass="strong"/>
+        <Button maxWidth="Infinity" onAction="#logout" styleClass="btn, ghost, logout" text="Выйти"/>
+    </VBox>
+    <VBox HBox.hgrow="ALWAYS">
+        <VBox styleClass="header">
+            <Label fx:id="titleLabel" styleClass="page-title"/>
+            <Label fx:id="subtitleLabel" styleClass="page-subtitle"/>
+        </VBox>
+        <StackPane fx:id="content" styleClass="content" VBox.vgrow="ALWAYS"/>
+    </VBox>
+</HBox>

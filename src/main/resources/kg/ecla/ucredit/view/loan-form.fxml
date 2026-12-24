@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="460" styleClass="form" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="kg.ecla.ucredit.controller.LoanFormController">
+    <Label fx:id="titleLabel" styleClass="form-title"/>
+    <VBox styleClass="field">
+        <Label text="Клиент"/>
+        <ComboBox fx:id="clientBox" maxWidth="Infinity" promptText="Выберите клиента"/>
+    </VBox>
+    <VBox styleClass="field">
+        <Label text="Продукт"/>
+        <ComboBox fx:id="productBox" maxWidth="Infinity"/>
+    </VBox>
+    <HBox spacing="12">
+        <VBox styleClass="field" HBox.hgrow="ALWAYS">
+            <Label text="Сумма, сом"/>
+            <TextField fx:id="amountField" promptText="150000"/>
+        </VBox>
+        <VBox styleClass="field" HBox.hgrow="ALWAYS">
+            <Label text="Срок, месяцев"/>
+            <TextField fx:id="monthsField" promptText="12"/>
+        </VBox>
+    </HBox>
+    <VBox styleClass="field">
+        <Label text="Дата выдачи"/>
+        <DatePicker fx:id="datePicker" maxWidth="Infinity"/>
+    </VBox>
+    <Label fx:id="paymentLabel" maxWidth="Infinity" minHeight="60" styleClass="info" wrapText="true"/>
+    <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="error" wrapText="true"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button cancelButton="true" onAction="#onCancel" styleClass="btn, ghost" text="Отмена"/>
+        <Button defaultButton="true" onAction="#onSave" styleClass="btn, blue" text="Сохранить"/>
+    </HBox>
+</VBox>
