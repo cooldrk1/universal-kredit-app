@@ -27,7 +27,8 @@ public class DemoApp extends Application {
 
     // Настройки окон: меняйте размеры и заголовки здесь
     static final int PORT = 8085;
-    static final Path WEB_ROOT = Path.of("app");
+    // Из исходников — папка app/, в установленной программе путь передаёт установщик (-Dweb.root)
+    static final Path WEB_ROOT = Path.of(System.getProperty("web.root", "app")).normalize();
 
     private HttpServer server;
     /** Общие данные демо (заявки, кредиты) для обоих окон. Живут, пока запущено приложение. */

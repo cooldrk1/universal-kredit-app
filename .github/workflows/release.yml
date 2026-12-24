@@ -26,7 +26,10 @@ jobs:
         run: |
           if (-not $env:WIX) { choco install wixtoolset --version 3.14.1 -y --no-progress; $env:WIX = "${env:ProgramFiles(x86)}\WiX Toolset v3.14\" }
           Join-Path $env:WIX "bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-      - name: Test and build
+      - name: Test the loan officer program
+        shell: cmd
+        run: mvnw.cmd -B -f officer/pom.xml test
+      - name: Build the installer
         shell: cmd
         run: build-installer.bat
       - name: Install the program and check that it starts
@@ -39,7 +42,10 @@ jobs:
           $app = Start-Process "$env:ProgramFiles\UniversalKredit\UniversalKredit.exe" -PassThru
           Start-Sleep 20
           if ($app.HasExited) { throw "The program closed by itself: $($app.ExitCode)" }
-          if (-not (Test-Path "$env:USERPROFILE\.universalkredit\ucredit.db")) { throw "No database file" }
+          foreach ($page in "index.html", "staff.html", "js/store.js") {
+            $r = Invoke-WebRequest "http://127.0.0.1:8085/$page" -UseBasicParsing
+            if ($r.StatusCode -ne 200) { throw "$page is not served" }
+          }
           $titles = (Get-Process UniversalKredit).MainWindowTitle -join ""
           if (-not $titles) { throw "No window" }
           "Installed and started, window: $titles"
