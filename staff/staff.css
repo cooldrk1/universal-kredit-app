@@ -9,3 +9,9 @@ body.staff{background:var(--bg)}
 .check{padding:8px 0;border-bottom:1px solid var(--line2)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{width:auto;flex:1}
 @media(max-width:800px){.layout,.grid2{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+#who{float:right}
+.gate{max-width:400px;margin:60px auto;padding:0 16px}.gate h2{margin:0 0 4px}
+.error{color:#c62828;min-height:20px;font-size:14px}
+.btn.yes{background:var(--ok)}.btn.no{background:#c62828}
+.btn:disabled{opacity:.5}

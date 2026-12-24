@@ -4,7 +4,7 @@ name: Windows installer
 
 on:
   push:
-    branches: [main]
+    branches: [main, separate-sites]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -42,10 +42,14 @@ jobs:
           $app = Start-Process "$env:ProgramFiles\UniversalKredit\UniversalKredit.exe" -PassThru
           Start-Sleep 20
           if ($app.HasExited) { throw "The program closed by itself: $($app.ExitCode)" }
-          foreach ($page in "index.html", "staff.html", "js/store.js") {
-            $r = Invoke-WebRequest "http://127.0.0.1:8085/$page" -UseBasicParsing
-            if ($r.StatusCode -ne 200) { throw "$page is not served" }
+          foreach ($url in "http://127.0.0.1:8085/index.html", "http://127.0.0.1:8086/index.html") {
+            if ((Invoke-WebRequest $url -UseBasicParsing).StatusCode -ne 200) { throw "$url is not served" }
           }
+          # Without login the staff site must not give out applications
+          $code = 0
+          try { Invoke-WebRequest "http://127.0.0.1:8086/api/apps" -Headers @{ "X-Staff" = "1" } -UseBasicParsing | Out-Null }
+          catch { $code = [int]$_.Exception.Response.StatusCode }
+          if ($code -ne 401) { throw "Applications without login: $code" }
           $titles = (Get-Process UniversalKredit).MainWindowTitle -join ""
           if (-not $titles) { throw "No window" }
           "Installed and started, window: $titles"

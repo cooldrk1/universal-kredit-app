@@ -14,7 +14,7 @@ const draft = {
 
 // Поле формы: f('ключ', 'Подпись', тип)
 const f = (key, label, type = 'text') =>
-  `<div class="muted">${label}</div><input type="${type}" value="${draft[key]}" oninput="draft['${key}']=${type === 'number' ? '+this.value' : 'this.value'}">`;
+  `<div class="muted">${label}</div><input type="${type}" value="${esc(draft[key])}" oninput="draft['${key}']=${type === 'number' ? '+this.value' : 'this.value'}">`;
 
 // Фото: камера на телефоне, выбор файла на компьютере. Превью хранится в draft.photos.
 const photo = (key, label) => `<label class="radio ${draft.photos[key] ? 'on' : ''}" style="display:block;text-align:center">
@@ -23,7 +23,18 @@ const photo = (key, label) => `<label class="radio ${draft.photos[key] ? 'on' : 
 
 function takePhoto(input, key) {
   const r = new FileReader();
-  r.onload = () => { draft.photos[key] = r.result; App.refresh(); };
+  r.onload = () => {
+    // Уменьшаем до 1280 px: снимок с камеры весит несколько мегабайт
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      draft.photos[key] = c.toDataURL('image/jpeg', 0.8); App.refresh();
+    };
+    im.onerror = () => alert('Не удалось открыть фото. Выберите JPG или PNG');
+    im.src = r.result;
+  };
   if (input.files[0]) r.readAsDataURL(input.files[0]);
 }
 
@@ -98,17 +109,9 @@ function applyNext() {
 }
 
 function submitApplication() {
-  const st = App.state, p = product(st.product);
-  const app = {
-    id: 'UK-' + (48213 + Store.apps().length), created: new Date().toLocaleString('ru-RU'),
-    product: p.name, rate: p.rate, amount: st.amount, months: st.months, monthly: Math.round(monthly(st.amount, p.rate, st.months)),
-    ...JSON.parse(JSON.stringify(draft)), phone: Data.user.phone, status: 'review', comment: '', history: [],
-  };
-  app.checks = runChecks(app);
-  app.history.push({ t: app.created, note: 'Заявка подписана кодом из SMS и отправлена' });
-  Store.add(app);
-  applyStep = 1;
-  App.go('sent');
+  const st = App.state;
+  Store.add({ ...draft, product: product(st.product).name, amount: st.amount, months: st.months, phone: Data.user.phone },
+    () => { applyStep = 1; draft.photos = {}; App.go('sent'); });
 }
 
 App.screen('apply', {
@@ -118,8 +121,8 @@ App.screen('apply', {
       Чтобы подать заявку и видеть свои кредиты, войдите по номеру телефона.
       <button class="btn orange" onclick="App.go('login')">Войти</button></div></div>`;
     const open = Store.last();
-    if (open && ['review', 'docs'].includes(open.status)) return `${header('Заявка на кредит', '', 'home')}<div class="body"><div class="card">
-      У вас уже есть заявка ${open.id} на рассмотрении. Новую можно подать после решения по ней.
+    if (open && ['review', 'docs', 'approved'].includes(open.status)) return `${header('Заявка на кредит', '', 'home')}<div class="body"><div class="card">
+      У вас уже есть открытая заявка ${open.id}. Новую можно подать, когда эта закроется.
       <button class="btn" onclick="App.go('status')">Открыть заявку</button></div></div>`;
     return `${header('Заявка на кредит', `Шаг ${applyStep} из 4 · ${STEP_NAMES[applyStep - 1]}`, applyStep > 1 ? { js: 'applyStep--; App.refresh()' } : 'home')}
     <div class="body">

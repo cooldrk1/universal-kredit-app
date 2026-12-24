@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Универсал Кредит — прототип</title>
+<title>Универсал Кредит</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,7 +11,6 @@
   <main id="screen"></main>
   <nav id="tabbar"></nav>
 </div>
-<a href="staff.html" target="_blank" style="position:fixed;top:10px;right:10px;font-size:12px;background:#fff;padding:6px 10px;border-radius:10px;color:#0f3f86">Кабинет сотрудника ↗</a>
 <!-- Порядок важен: данные → общий код → экраны → запуск -->
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
@@ -27,6 +26,6 @@
 <script src="js/screens/pay.js"></script>
 <script src="js/screens/branches.js"></script>
 <script src="js/screens/profile.js"></script>
-<script>App.start('home');</script>
+<script>Store.start(); App.start('home');</script>
 </body>
 </html>

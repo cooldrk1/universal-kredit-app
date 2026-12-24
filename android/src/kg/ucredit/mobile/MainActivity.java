@@ -14,12 +14,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * Показывает экраны из папки app/. Кабинет сотрудника открывается вторым таким же окном:
- * заявки общие (localStorage), «Назад» возвращает к клиенту, и он видит новый статус.
+ * Приложение клиента: показывает экраны из папки app/ и отправляет заявки на сервер.
+ * Кабинета сотрудника здесь нет, это отдельный сайт на компьютере.
  */
 public class MainActivity extends Activity {
     private static final String ROOT = "file:///android_asset/app/";
-    private static final String PAGE = "page";
     private static final int PICK_PHOTO = 1;
 
     private ValueCallback<Uri[]> photo;
@@ -43,11 +42,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                if (url.startsWith(ROOT)) {
-                    startActivity(new Intent(MainActivity.this, MainActivity.class).putExtra(PAGE, url.substring(ROOT.length())));
-                } else if (url.startsWith("tel:")) {
-                    open(new Intent(Intent.ACTION_DIAL, Uri.parse(url)));
-                }
+                if (url.startsWith("tel:")) open(new Intent(Intent.ACTION_DIAL, Uri.parse(url)));
                 return true; // другие адреса демо не открывает
             }
         });
@@ -73,8 +68,7 @@ public class MainActivity extends Activity {
         box.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(box);
 
-        String page = getIntent().getStringExtra(PAGE);
-        web.loadUrl(ROOT + ("staff.html".equals(page) ? page : "index.html"));
+        web.loadUrl(ROOT + "index.html");
     }
 
     private void open(Intent intent) {

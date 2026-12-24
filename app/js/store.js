@@ -1,8 +1,7 @@
-// Общее хранилище заявок для приложения клиента и кабинета сотрудника.
-// Живёт в localStorage браузера, поэтому решение сотрудника видно у клиента
-// (откройте index.html и staff.html в одном браузере). В реальной системе здесь будет сервер/MFSys.
+// Заявки клиента. Хранятся на сервере, приложение видит только свои: сервер узнаёт его по случайному ключу.
+// Кабинет сотрудника — отдельный сайт (папка staff/), из приложения он недоступен.
 
-// Статусы заявки: подпись и цвет плашки. Меняйте тексты здесь.
+// Статусы заявки: подпись и цвет плашки.
 const STATUS = {
   review:   { label: 'На рассмотрении', cls: '' },
   docs:     { label: 'Нужны документы', cls: '' },
@@ -12,56 +11,83 @@ const STATUS = {
   cancelled:{ label: 'Отменена',        cls: 'bad' },
 };
 
-// Причины отказа (видит только сотрудник; клиенту — вежливый текст без причины)
-const REJECT_REASONS = ['Высокая долговая нагрузка', 'Плохая кредитная история', 'Паспорт не прошёл проверку', 'Не подтверждён доход', 'Другое'];
+// Текст от пользователя или с сервера перед вставкой в HTML
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const Store = {
-  KEY: 'uk-demo',
-  // Запущено через Java (mvn javafx:run) — данные хранит Java-сервер, общий для обоих окон.
-  // Открыто файлом в браузере — данные в localStorage.
-  server: location.protocol.startsWith('http'),
-  raw() {
-    if (!this.server) return localStorage.getItem(this.KEY);
-    const x = new XMLHttpRequest(); x.open('GET', '/api/store', false); x.send(); return x.responseText || null;
-  },
-  load() { return JSON.parse(this.raw() || '{"apps":[],"loans":[]}'); },
-  save(db) {
-    const s = JSON.stringify(db);
-    if (!this.server) return localStorage.setItem(this.KEY, s);
-    const x = new XMLHttpRequest(); x.open('PUT', '/api/store', false); x.send(s);
-  },
-  apps() { return this.load().apps; },
-  app(id) { return this.apps().find(a => a.id === id); },
-  // Последняя заявка клиента (в демо клиент один)
-  last() { const a = this.apps(); return a[a.length - 1]; },
-  add(app) { const db = this.load(); db.apps.push(app); this.save(db); return app; },
-  update(id, patch, note) {
-    const db = this.load(), a = db.apps.find(x => x.id === id);
-    Object.assign(a, patch);
-    if (note) a.history.push({ t: new Date().toLocaleString('ru-RU'), note });
-    this.save(db); return a;
-  },
-  loans() { return this.load().loans; },
-  addLoan(loan) { const db = this.load(); db.loans.unshift(loan); this.save(db); },
-  reset() { this.server ? this.save({ apps: [], loans: [] }) : localStorage.removeItem(this.KEY); },
-  // Вызвать cb, когда данные поменялись в другом окне (событие браузера + проверка раз в 1,5 с для окон JavaFX)
-  onChange(cb) {
-    let last = this.raw();
-    const check = () => { const now = this.raw(); if (now !== last) { last = now; cb(); } };
-    window.addEventListener('storage', check);
-    setInterval(check, 1500);
-  },
-};
+  web: location.protocol.startsWith('http'), // открыто с сервера; иначе приложение на телефоне
+  cache: [], listeners: [], online: null,
 
-// Имитация внешних проверок (паспорт + селфи, Тундук, кредитное бюро «Ишеним»).
-// Результаты подставные; правьте под нужный сценарий показа.
-function runChecks(app) {
-  const debt = app.expenses || 0, income = app.income || 0;
-  return {
-    passport: app.photos && app.photos.front && app.photos.selfie
-      ? { ok: true, text: 'Лицо на селфи совпадает с фото в паспорте (совпадение 94%)' }
-      : { ok: false, text: 'Фото паспорта и селфи не загружены — проверьте личность в филиале' },
-    tunduk:   { ok: true, text: `ФИО и ПИН подтверждены в ГРС через Тундук. Паспорт действителен до ${app.passportTill || '—'}` },
-    bureau:   { ok: debt < income / 2, text: `«Ишеним»: 2 закрытых кредита без просрочек, активных — ${debt ? 1 : 0}, рейтинг ${debt < income / 2 ? 'B+' : 'C'}` },
-  };
-}
+  key() {
+    let k = localStorage.getItem('uk-key');
+    if (!k) {
+      k = [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('uk-key', k);
+    }
+    return k;
+  },
+  server() { return this.web ? '' : localStorage.getItem('uk-server'); },
+  askServer() {
+    const typed = prompt('Адрес сервера. Он показан в кабинете сотрудника', this.server() || 'http://192.168.');
+    if (typed === null) return false;
+    const url = typed.trim().replace(/\/+$/, '');
+    if (!/^https?:\/\/[\w.-]+(:\d+)?$/.test(url)) { alert('Адрес должен быть вида http://192.168.1.5:8085'); return false; }
+    localStorage.setItem('uk-server', url);
+    this.poll();
+    return true;
+  },
+
+  request(method, path, body, done) {
+    if (!this.web && !this.server()) return done('Не указан адрес сервера');
+    const x = new XMLHttpRequest();
+    x.open(method, this.server() + '/api/' + path);
+    x.timeout = 20000;
+    x.setRequestHeader('X-Client', this.key());
+    x.onload = () => {
+      let r = {};
+      try { r = JSON.parse(x.responseText); } catch (e) { return done('Сервер ответил непонятно. Проверьте адрес'); }
+      x.status === 200 ? done(null, r) : done(r.error || 'Ошибка сервера');
+    };
+    x.onerror = x.ontimeout = () => done('Нет связи с сервером. Проверьте Wi-Fi и адрес');
+    if (body) x.setRequestHeader('Content-Type', 'application/json');
+    x.send(body ? JSON.stringify(body) : null);
+  },
+
+  // Отправить изменение; ok вызывается только после ответа сервера
+  busy: false,
+  send(path, body, ok) {
+    if (!this.web && !this.server() && !this.askServer()) return;
+    if (this.busy) return;
+    this.busy = true;
+    this.request('POST', path, body, (err, app) => {
+      this.busy = false;
+      if (err) return alert(err);
+      this.cache = this.cache.filter(a => a.id !== app.id).concat(app);
+      ok(app);
+    });
+  },
+  add(app, ok) { this.send('apps', app, ok); },
+  act(id, action, body, ok) { this.send(`apps/${id}/${action}`, body || {}, ok); },
+
+  last() { return this.cache[this.cache.length - 1]; },
+  // Выданные кредиты считаем из подписанных заявок
+  loans() {
+    return this.cache.filter(a => a.status === 'issued').reverse().map(a => {
+      const [y, m, d] = a.issued.split('-').map(Number), next = new Date(y, m, Math.min(d, 28));
+      return { name: a.product, no: '06-2026-' + a.id.slice(3), left: a.approvedAmount, next: Math.round(monthly(a.approvedAmount, a.rate, a.months)),
+        date: String(next.getDate()).padStart(2, '0') + '.' + String(next.getMonth() + 1).padStart(2, '0'), paid: 0, total: a.months, state: 'Активен' };
+    });
+  },
+
+  onChange(cb) { this.listeners.push(cb); },
+  poll() {
+    if (this.busy) return;
+    this.request('GET', 'apps', null, (err, apps) => {
+      this.online = !err;
+      if (err || this.busy || JSON.stringify(apps) === JSON.stringify(this.cache)) return;
+      this.cache = apps;
+      this.listeners.forEach(cb => cb());
+    });
+  },
+  start() { this.poll(); setInterval(() => this.poll(), 3000); },
+};

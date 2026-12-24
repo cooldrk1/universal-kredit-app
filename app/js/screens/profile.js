@@ -12,7 +12,7 @@ App.screen('profile', {
   render: () => `${header('Асанова Айгуль', Data.user.phone + ' · ПИН •••• 0012')}
     <div class="body">
       <div class="card">
-        ${listItem('🕘', 'История заявок', "App.go('status')", '1')}
+        ${listItem('🕘', 'История заявок', "App.go('status')", Store.cache.length)}
         ${listItem('💳', 'История платежей', "App.go('loans')")}
         ${listItem('📄', 'Документы и справки', "alert('Заглушка')")}
       </div>
@@ -20,6 +20,7 @@ App.screen('profile', {
         ${listItem('🌙', 'Тёмная тема', "Theme.toggle(); App.refresh()", Theme.dark ? 'Вкл' : 'Выкл')}
         ${listItem('🌐', 'Язык', "alert('Кыргызский / Русский')", 'Русский')}
         ${listItem('🔒', 'Сменить PIN-код', "login.step='pin'; App.go('login')")}
+        ${Store.web ? '' : listItem('📡', 'Адрес сервера', "if (Store.askServer()) App.refresh()", Store.online ? 'На связи' : 'Нет связи')}
         ${listItem('💬', 'Поддержка', "App.go('support')")}
       </div>
       <button class="btn ghost" style="color:#c62828" onclick="Data.user.loggedIn=false; App.go('login')">Выйти</button>

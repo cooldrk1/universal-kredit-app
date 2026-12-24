@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет сотрудника</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="staff.css">
+</head>
+<body class="staff">
+<header class="topbar"><b>УНИВЕРСАЛ КРЕДИТ</b> · Кабинет сотрудника · учебное демо
+  <span id="who" hidden><span id="name"></span> <button class="chip" id="logout">Выйти</button></span></header>
+
+<main id="gate" class="gate" hidden>
+  <div class="card">
+    <h2 id="gateTitle"></h2>
+    <p class="muted" id="gateHint"></p>
+    <label class="muted" for="login">Логин</label><input id="login" autocomplete="username">
+    <label class="muted" for="password">Пароль</label><input id="password" type="password" autocomplete="current-password">
+    <div id="repeatBox"><label class="muted" for="repeat">Повторите пароль</label><input id="repeat" type="password" autocomplete="new-password"></div>
+    <div id="gateError" class="error" role="alert"></div>
+    <button class="btn" id="enter"></button>
+  </div>
+</main>
+
+<div class="layout" id="cabinet" hidden>
+  <aside id="queue"></aside>
+  <section id="detail"></section>
+</div>
+<script src="staff.js"></script>
+</body>
+</html>
