@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 public class App extends Application {
     private Database db;
     private Sites sites;
+    private Discovery discovery;
 
     @Override
     public void start(Stage stage) {
@@ -27,9 +28,12 @@ public class App extends Application {
             Files.createDirectories(data);
             db = new Database(data.resolve("server.db"), new Vault(data.resolve("server.key")));
             Path root = Path.of(System.getProperty("web.root", ".")).normalize();
-            sites = new Sites(root, new Applications(db), new StaffAuth(db), "0.0.0.0", 8085, 8086);
+            Applications apps = new Applications(db);
+            apps.onNew(() -> java.awt.Toolkit.getDefaultToolkit().beep());
+            sites = new Sites(root, apps, new StaffAuth(db), "0.0.0.0", 8085, 8086);
+            discovery = new Discovery(Discovery.PORT, sites.clientPort(), data.resolve("server.id"));
         } catch (java.net.BindException e) {
-            new Alert(Alert.AlertType.ERROR, "Программа уже запущена: порт 8085 или 8086 занят.").showAndWait();
+            new Alert(Alert.AlertType.ERROR, "Программа уже запущена: порт 8084, 8085 или 8086 занят.").showAndWait();
             Platform.exit();
             return;
         } catch (Exception e) {
@@ -43,7 +47,7 @@ public class App extends Application {
 
         List<String> phones = addresses();
         TextField address = new TextField(phones.isEmpty() ? "Нет сети: подключите компьютер к Wi-Fi и перезапустите программу"
-                : "Адрес для телефонов в этой же сети Wi-Fi: " + String.join("  или  ", phones));
+                : "Приложение на Android найдёт этот ноутбук само. Вручную или для iPhone: " + String.join("  или  ", phones));
         address.setEditable(false);
         address.setPadding(new Insets(10));
         BorderPane box = new BorderPane(view);
@@ -65,6 +69,7 @@ public class App extends Application {
 
     @Override
     public void stop() throws Exception {
+        if (discovery != null) discovery.close();
         if (sites != null) sites.close();
         if (db != null) db.close();
     }

@@ -1,23 +1,22 @@
+// F-02 Главная: расчёт, заявка, ближайший платёж, продукты
 App.screen('home', {
-  render: st => `
-    ${header('Ваша история успеха начинается здесь', (Data.user.loggedIn ? 'Добрый день, ' + Data.user.name : 'Добрый день!') +
-      ` <span style="float:right;cursor:pointer" onclick="App.go('notifications')">🔔 ${Data.notifications.filter(n => n.unread).length}</span>`)}
+  render: st => {
+    const a = Store.last(), unread = Data.notifications.filter(n => n.unread).length, l = Data.loans[0];
+    return `<div class="hello">${Data.user.loggedIn ? 'Здравствуйте, ' + Data.user.name : 'Здравствуйте!'}
+      <button class="bell" onclick="App.go('notifications')" aria-label="Уведомления: ${unread}">${icon('bell')}${unread ? `<i>${unread}</i>` : ''}</button></div>
+    ${amountCard(st)}
     <div class="body">
-      ${amountCard(st)}
-      <button class="btn orange" onclick="App.go('apply')">Получить кредит →</button>
-      <div class="quick">
-        <div onclick="App.go('calc')"><b>🧮</b>Калькулятор</div><div onclick="App.go('pay')"><b>💳</b>Погасить</div>
-        <div onclick="App.go('branches')"><b>📍</b>Филиалы</div><div onclick="App.go('support')"><b>💬</b>Поддержка</div>
+      <button class="btn orange" style="margin-top:16px" onclick="App.go('apply')">Подать заявку</button>
+      ${a ? `<div class="list"><button class="line" onclick="App.go('status')">${icon('doc')}<span><b>${a.id ? 'Заявка ' + a.id : 'Новая заявка'}</b><small>${som(a.approvedAmount || a.amount)} на ${monthsText(a.months)}</small></span>
+        <span class="badge ${STATUS[a.status].cls}">${STATUS[a.status].label}</span></button></div>` : ''}
+      <div class="list"><button class="line" onclick="pay.loan=${Store.loans().length}; App.go('pay')">${icon('clock')}<span><b>${som(l.next)} до ${l.date}</b><small>${l.name}</small></span>
+        <span class="end" style="color:var(--accent);font-weight:700">Оплатить</span></button></div>
+      <div class="tiles">
+        <button onclick="App.go('calc')">${icon('calc')}Расчёт</button><button onclick="App.go('pay')">${icon('loans')}Погасить</button>
+        <button onclick="App.go('branches')">${icon('pin')}Филиалы</button><button onclick="App.go('support')">${icon('chat')}Помощь</button>
       </div>
-      ${Store.last() ? `<div class="card row" style="cursor:pointer" onclick="App.go('status')"><div><b>Заявка ${Store.last().id}</b>
-        <div class="muted">${Store.last().product} · ${som(Store.last().amount)}</div></div>
-        <span class="badge ${STATUS[Store.last().status].cls}">${STATUS[Store.last().status].label}</span></div>` : ''}
-      <div class="card pay" style="margin-top:12px">
-        <div class="row"><div><div class="muted">Платёж до ${Data.loans[0].date}</div><b style="font-size:20px">${som(Data.loans[0].next)}</b></div>
-        <span class="badge" style="cursor:pointer" onclick="pay.loan=0; App.go('pay')">Оплатить</span></div>
-      </div>
-      <div class="row"><h3>Продукты</h3><a class="muted" style="cursor:pointer" onclick="App.go('products')">Все →</a></div>
-      ${Data.products.slice(0, 3).map(p => `<div class="card row" style="cursor:pointer" onclick="App.state.product='${p.id}'; App.go('product')"><div><b>${p.name}</b><div class="muted">до ${som(p.max)} · до ${p.months} мес.</div></div>
-        <b style="color:var(--orange2)">${p.rate}%</b></div>`).join('')}
-    </div>`,
+      <div class="sec">Кредиты<button onclick="App.go('products')">Все ${Data.products.length}</button></div>
+      <div class="list">${Data.products.slice(0, 3).map(productLine).join('')}</div>
+    </div>`;
+  },
 });

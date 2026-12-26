@@ -3,6 +3,7 @@
 
 // Статусы заявки: подпись и цвет плашки.
 const STATUS = {
+  waiting:  { label: 'Ждёт отправки',   cls: '' },
   review:   { label: 'На рассмотрении', cls: '' },
   docs:     { label: 'Нужны документы', cls: '' },
   approved: { label: 'Одобрена',        cls: 'ok' },
@@ -27,18 +28,37 @@ const Store = {
     return k;
   },
   server() { return this.web ? '' : localStorage.getItem('uk-server'); },
+  setServer(url, id) {
+    localStorage.setItem('uk-server', url);
+    id ? localStorage.setItem('uk-id', id) : localStorage.removeItem('uk-id');
+    this.poll();
+  },
   askServer() {
-    const typed = prompt('Адрес сервера. Он показан в кабинете сотрудника', this.server() || 'http://192.168.');
+    const typed = prompt('Адрес сервера. Он показан внизу окна на ноутбуке', this.server() || 'http://192.168.');
     if (typed === null) return false;
     const url = typed.trim().replace(/\/+$/, '');
     if (!/^https?:\/\/[\w.-]+(:\d+)?$/.test(url)) { alert('Адрес должен быть вида http://192.168.1.5:8085'); return false; }
-    localStorage.setItem('uk-server', url);
-    this.poll();
+    this.setServer(url);
     return true;
   },
 
+  // Поиск ноутбука в Wi-Fi делает Android-оболочка, ответ приходит в found()
+  lastFind: 0, refused: null,
+  find(now) {
+    if (this.web || !window.Phone || (!now && Date.now() - this.lastFind < 12000)) return;
+    this.lastFind = Date.now();
+    if (now) this.refused = null;
+    Phone.find();
+  },
+  found(url, id, name) {
+    if (localStorage.getItem('uk-id') === id) { if (this.server() !== url) this.setServer(url, id); return; } // свой ноутбук, сменился адрес
+    if (this.server() && this.online || this.refused === id) return;
+    if (confirm(`Найден ноутбук «${name}». Отправлять заявки на него?`)) this.setServer(url, id);
+    else this.refused = id;
+  },
+
   request(method, path, body, done) {
-    if (!this.web && !this.server()) return done('Не указан адрес сервера');
+    if (!this.web && !this.server()) return done('Ноутбук ещё не найден. Подключите телефон к той же сети Wi-Fi', null, true);
     const x = new XMLHttpRequest();
     x.open(method, this.server() + '/api/' + path);
     x.timeout = 20000;
@@ -46,30 +66,54 @@ const Store = {
     x.onload = () => {
       let r = {};
       try { r = JSON.parse(x.responseText); } catch (e) { return done('Сервер ответил непонятно. Проверьте адрес'); }
-      x.status === 200 ? done(null, r) : done(r.error || 'Ошибка сервера');
+      x.status === 200 ? done(null, r) : done(r.error || 'Ошибка сервера', null, false, x.status);
     };
-    x.onerror = x.ontimeout = () => done('Нет связи с сервером. Проверьте Wi-Fi и адрес');
+    x.onerror = x.ontimeout = () => done('Нет связи с ноутбуком. Подключите телефон к той же сети Wi-Fi и откройте программу на ноутбуке', null, true);
     if (body) x.setRequestHeader('Content-Type', 'application/json');
     x.send(body ? JSON.stringify(body) : null);
   },
 
   // Отправить изменение; ok вызывается только после ответа сервера
   busy: false,
-  send(path, body, ok) {
-    if (!this.web && !this.server() && !this.askServer()) return;
+  send(path, body, ok, fail) {
     if (this.busy) return;
     this.busy = true;
-    this.request('POST', path, body, (err, app) => {
+    this.request('POST', path, body, (err, app, offline, code) => {
       this.busy = false;
-      if (err) return alert(err);
+      if (err) return fail ? fail(err, offline, code) : alert(err);
       this.cache = this.cache.filter(a => a.id !== app.id).concat(app);
       ok(app);
     });
   },
-  add(app, ok) { this.send('apps', app, ok); },
   act(id, action, body, ok) { this.send(`apps/${id}/${action}`, body || {}, ok); },
 
-  last() { return this.cache[this.cache.length - 1]; },
+  // Новая заявка. Нет связи — ждёт на телефоне и уходит сама, когда ноутбук снова рядом
+  pending() { try { return JSON.parse(localStorage.getItem('uk-pending')); } catch (e) { return null; } },
+  add(app, ok) {
+    this.send('apps', app, ok, (err, offline) => {
+      if (!offline) return alert(err);
+      try { localStorage.setItem('uk-pending', JSON.stringify(app)); } catch (e) { return alert(err); } // фото не поместились
+      this.find(); ok();
+    });
+  },
+  flush(loud) {
+    const app = this.pending();
+    if (!app) return;
+    const clear = () => { localStorage.removeItem('uk-pending'); this.changed(); };
+    this.send('apps', app, clear, (err, offline, code) => {
+      if (offline) return loud && (this.find(true), alert(err));
+      if (code >= 500) return;
+      clear();                       // 409 — сервер получил её в прошлый раз, ответ потерялся
+      if (code !== 409) alert('Заявка не принята: ' + err);
+      this.poll();
+    });
+  },
+  drop() { localStorage.removeItem('uk-pending'); },
+
+  last() {
+    const p = this.pending();
+    return p ? { ...p, id: '', status: 'waiting', rate: product(App.state.product).rate } : this.cache[this.cache.length - 1];
+  },
   // Выданные кредиты считаем из подписанных заявок
   loans() {
     return this.cache.filter(a => a.status === 'issued').reverse().map(a => {
@@ -80,13 +124,17 @@ const Store = {
   },
 
   onChange(cb) { this.listeners.push(cb); },
+  changed() { this.listeners.forEach(cb => cb()); },
   poll() {
     if (this.busy) return;
     this.request('GET', 'apps', null, (err, apps) => {
       this.online = !err;
-      if (err || this.busy || JSON.stringify(apps) === JSON.stringify(this.cache)) return;
+      if (err) return this.find();
+      if (this.busy) return;
+      if (this.pending()) this.flush();
+      if (JSON.stringify(apps) === JSON.stringify(this.cache)) return;
       this.cache = apps;
-      this.listeners.forEach(cb => cb());
+      this.changed();
     });
   },
   start() { this.poll(); setInterval(() => this.poll(), 3000); },

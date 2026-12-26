@@ -33,7 +33,7 @@ final class Sites implements AutoCloseable {
     private static final int MAX_BODY = 12 * 1024 * 1024;
     private static final Set<String> LOCAL = Set.of("127.0.0.1", "localhost");
     private static final Map<String, String> TYPES = Map.of("html", "text/html; charset=utf-8", "css", "text/css; charset=utf-8",
-            "js", "application/javascript; charset=utf-8", "png", "image/png", "svg", "image/svg+xml");
+            "js", "application/javascript; charset=utf-8", "png", "image/png", "woff2", "font/woff2", "woff", "font/woff");
     private final Gson gson = new Gson();
     private final HttpServer client, staff;
     private final ExecutorService pool = Executors.newFixedThreadPool(8);

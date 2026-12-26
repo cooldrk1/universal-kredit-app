@@ -156,4 +156,24 @@ class SitesTest {
         assertFalse(raw.contains("password-1"));
         assertFalse(raw.contains(A), "ключ клиента хранится только хэшем");
     }
+
+    @Test
+    void phoneFindsTheLaptop() throws Exception {
+        String first;
+        try (Discovery d = new Discovery(0, 8085, dir.resolve("t.id"))) { first = ask(d.port(), "UK-FIND"); assertNull(ask(d.port(), "hello")); }
+        assertTrue(first.startsWith("UK-HERE 8085 "), first);
+        try (Discovery d = new Discovery(0, 8085, dir.resolve("t.id"))) { assertEquals(first, ask(d.port(), "UK-FIND"), "номер установки не меняется"); }
+    }
+
+    private static String ask(int port, String text) throws Exception {
+        try (java.net.DatagramSocket s = new java.net.DatagramSocket()) {
+            s.setSoTimeout(500);
+            s.send(new java.net.DatagramPacket(text.getBytes(), text.length(), java.net.InetAddress.getLoopbackAddress(), port));
+            java.net.DatagramPacket in = new java.net.DatagramPacket(new byte[512], 512);
+            s.receive(in);
+            return new String(in.getData(), 0, in.getLength(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.net.SocketTimeoutException e) {
+            return null;
+        }
+    }
 }

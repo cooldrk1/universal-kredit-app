@@ -18,7 +18,7 @@ const f = (key, label, type = 'text') =>
 
 // Фото: камера на телефоне, выбор файла на компьютере. Превью хранится в draft.photos.
 const photo = (key, label) => `<label class="radio ${draft.photos[key] ? 'on' : ''}" style="display:block;text-align:center">
-  ${draft.photos[key] ? `<img src="${draft.photos[key]}" style="max-height:70px;border-radius:8px"><br>✓ ${label}` : '📷 ' + label}
+  ${draft.photos[key] ? `<img src="${draft.photos[key]}" style="max-height:70px;border-radius:8px" alt=""><br>${icon('check')} ${label}` : icon('camera') + ' ' + label}
   <input type="file" accept="image/*" capture="environment" hidden onchange="takePhoto(this,'${key}')"></label>`;
 
 function takePhoto(input, key) {
@@ -57,17 +57,11 @@ const stepErrors = {
 
 const applySteps = {
   1: st => {
-    const p = product(st.product), m = monthly(st.amount, p.rate, st.months);
     const g = Data.productInfo.guarantors.find((_, i, all) => st.amount <= [100000, 200000, 400000, Infinity][i]);
     return `${amountCard(st)}
     <div class="card"><div class="muted">Цель кредита</div><div class="chips">${PURPOSES.map(x =>
       `<span class="chip ${x === draft.purpose ? 'on' : ''}" onclick="draft.purpose='${x}'; App.refresh()">${x}</span>`).join('')}</div></div>
-    <div class="card" style="background:var(--soft)">🛡 Для ${som(st.amount)}: ${g[1]} (новый клиент)</div>
-    <div class="card pay">
-      <div class="row"><span class="muted">Платёж в месяц*</span><b style="font-size:20px">${som(m)}</b></div>
-      <div class="row"><span class="muted">Ставка</span><span>${p.rate}%</span></div>
-      <div class="row"><span class="muted">Переплата</span><span>${som(m * st.months - st.amount)}</span></div>
-    </div>`;
+    <div class="list"><div class="line" style="cursor:default">${icon('shield')}<span>${g[1][0].toUpperCase() + g[1].slice(1)}<small>для новых клиентов при сумме ${g[0]}</small></span></div></div>`;
   },
   2: () => `<div class="card">${f('fio', 'ФИО')}${f('pin', 'ПИН (14 цифр)')}
     <div class="muted">Возраст по ПИН: ${ageFromPin(draft.pin)}</div><br>
@@ -83,7 +77,7 @@ const applySteps = {
       `<span class="chip ${x === draft.source ? 'on' : ''}" onclick="draft.source='${x}'; App.refresh()">${x}</span>`).join('')}</div><br>
       ${f('activity', 'Вид деятельности / место работы')}${f('income', 'Доход в месяц, сом', 'number')}${f('expenses', 'Расходы и кредиты в месяц, сом', 'number')}
       <button class="chip" onclick="App.refresh()">Пересчитать нагрузку</button></div>
-    ${heavy ? `<div class="card" style="background:var(--warn)">⚠ Платёж может быть слишком высоким для вашего дохода. Подать заявку всё равно можно.</div>` : ''}
+    ${heavy ? `<div class="card" style="background:var(--warn-bg)">Платёж может быть слишком высоким для вашего дохода. Подать заявку всё равно можно.</div>` : ''}
     <div class="card"><div class="muted">Фото для проверки личности${PHOTOS_REQUIRED ? '' : ' (пока необязательно)'}</div>
       ${photo('front', 'Паспорт, лицевая')}${photo('back', 'Паспорт, обратная')}${photo('selfie', 'Селфи с паспортом')}</div>
     <label class="card muted" style="display:block"><input type="checkbox" ${draft.consent ? 'checked' : ''} style="width:auto"
@@ -91,19 +85,19 @@ const applySteps = {
   },
   4: st => `<div class="card">
     <div class="row"><span class="muted">Продукт</span><b>${product(st.product).name}</b></div>
-    <div class="row"><span class="muted">Сумма · срок</span><b>${som(st.amount)} · ${st.months} мес.</b></div>
+    <div class="row"><span class="muted">Сумма и срок</span><b>${som(st.amount)}, ${monthsText(st.months)}</b></div>
     <div class="row"><span class="muted">Цель</span><b>${draft.purpose}</b></div>
     <div class="row"><span class="muted">Филиал</span><b>${draft.branch}</b></div>
-    <a class="muted" style="cursor:pointer" onclick="applyStep=1; App.refresh()">✎ Изменить данные</a></div>
+    <a class="muted" style="cursor:pointer" onclick="applyStep=1; App.refresh()">Изменить данные</a></div>
     <div class="card" style="text-align:center"><b>Код из SMS</b><div class="muted">Отправили на ${Data.user.phone} (любые 4 цифры)</div>
-      <input id="sms" maxlength="4" placeholder="••••" style="font-size:24px;text-align:center"></div>
+      <input id="sms" maxlength="4" placeholder="••••" class="code" inputmode="numeric" aria-label="Код из SMS"></div>
     <div class="muted" style="text-align:center">Код — простая электронная подпись заявки. Он не обязывает брать кредит.</div>`,
 };
 
 function applyNext() {
   const err = stepErrors[applyStep] && stepErrors[applyStep]();
   if (err) return alert(err);
-  if (applyStep < 4) { applyStep++; return App.refresh(); }
+  if (applyStep < 4) { applyStep++; return App.go('apply', true); }
   if (!/^\d{4}$/.test(document.getElementById('sms').value)) return alert('Введите 4 цифры кода');
   submitApplication();
 }
@@ -121,25 +115,24 @@ App.screen('apply', {
       Чтобы подать заявку и видеть свои кредиты, войдите по номеру телефона.
       <button class="btn orange" onclick="App.go('login')">Войти</button></div></div>`;
     const open = Store.last();
-    if (open && ['review', 'docs', 'approved'].includes(open.status)) return `${header('Заявка на кредит', '', 'home')}<div class="body"><div class="card">
+    if (open && ['waiting', 'review', 'docs', 'approved'].includes(open.status)) return `${header('Заявка на кредит', '', 'home')}<div class="body"><div class="card">
       У вас уже есть открытая заявка ${open.id}. Новую можно подать, когда эта закроется.
       <button class="btn" onclick="App.go('status')">Открыть заявку</button></div></div>`;
-    return `${header('Заявка на кредит', `Шаг ${applyStep} из 4 · ${STEP_NAMES[applyStep - 1]}`, applyStep > 1 ? { js: 'applyStep--; App.refresh()' } : 'home')}
+    return `${header(STEP_NAMES[applyStep - 1], `Заявка, шаг ${applyStep} из 4`, applyStep > 1 ? { js: 'applyStep--; App.go(\'apply\', true)' } : 'home')}
+    <div class="progress">${STEP_NAMES.map((_, i) => `<i class="${i < applyStep ? 'on' : ''}"></i>`).join('')}</div>
     <div class="body">
       ${applySteps[applyStep](st)}
-      <button class="btn ${applyStep === 4 ? 'orange' : ''}" onclick="applyNext()">${applyStep === 4 ? '🛡 Подписать и отправить' : 'Далее →'}</button>
-      ${applyStep > 1 ? `<button class="btn ghost" onclick="applyStep--; App.refresh()">← Назад</button>` : ''}
+      <button class="btn ${applyStep === 4 ? 'orange' : ''}" onclick="applyNext()">${applyStep === 4 ? 'Подписать и отправить' : 'Далее'}</button>
     </div>`;
   },
 });
 
 App.screen('sent', {
   noTabs: true,
-  render: () => `<div style="padding:80px 24px;text-align:center">
-    <div style="font-size:64px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;width:120px;height:120px;border-radius:50%;margin:0 auto;display:grid;place-items:center">✓</div>
-    <h2 style="color:var(--blue)">Заявка отправлена!</h2>
-    <div class="muted">Кредитный специалист свяжется с вами в течение рабочего дня.</div><br>
-    <span class="badge">№ ${Store.last().id}</span><br><br>
-    <button class="btn" onclick="App.go('status')">Отслеживать статус</button>
+  render: () => `<div class="body" style="padding-top:72px">
+    <div style="width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin-bottom:20px"><span style="zoom:1.6">${icon('check')}</span></div>
+    <h1 style="font-size:30px;font-weight:800;letter-spacing:-.02em">${Store.pending() ? 'Заявка сохранена' : 'Заявка отправлена'}</h1>
+    <p>${Store.pending() ? 'Ноутбук специалиста не на связи. Отправим сами, когда он появится в этой сети Wi-Fi.' : `Номер ${Store.last().id}. Специалист уже видит её на своём компьютере. Решение придёт сюда.`}</p>
+    <button class="btn" onclick="App.go('status')">Следить за заявкой</button>
     <button class="btn ghost" onclick="App.go('home')">На главную</button></div>`,
 });

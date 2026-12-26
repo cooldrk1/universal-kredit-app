@@ -1,28 +1,30 @@
 // F-08 Статус заявки. Данные берутся из Store, статус меняет сотрудник на отдельном сайте.
 const STATUS_STEPS = ['Заявка принята', 'На рассмотрении', 'Решение', 'Подписание договора', 'Выдача средств'];
-const stepIndex = { review: 1, docs: 1, approved: 3, issued: 5, rejected: 2, cancelled: 1 };
+const stepIndex = { waiting: 0, review: 1, docs: 1, approved: 3, issued: 5, rejected: 2, cancelled: 1 };
 
 // Блок под шкалой для каждого статуса. Добавить статус = добавить ключ сюда и в STATUS (store.js).
 const statusBlocks = {
-  review: a => `<button class="btn ghost" style="color:#c62828" onclick="cancelApp('${a.id}')">Отменить заявку</button>`,
-  docs: a => `<div class="card" style="background:var(--warn)"><b>Комментарий специалиста:</b> ${esc(a.comment)}</div>
+  waiting: () => `<div class="card warn">Ноутбук специалиста сейчас не на связи. Заявка сохранена на телефоне и уйдёт сама, когда телефон и ноутбук будут в одной сети Wi-Fi. Приложение должно быть открыто.</div>
+    <button class="btn" onclick="Store.flush(true)">Отправить сейчас</button>
+    <button class="btn ghost danger" onclick="if (confirm('Удалить заявку?')) { Store.drop(); App.refresh(); }">Удалить заявку</button>`,
+  review: a => `<button class="btn ghost danger" onclick="cancelApp('${a.id}')">Отменить заявку</button>`,
+  docs: a => `<div class="card" style="background:var(--warn-bg)"><b>Комментарий специалиста:</b> ${esc(a.comment)}</div>
     <div class="card">${photo('extra', 'Загрузить документ')}</div>
     <button class="btn" onclick="sendDocs('${a.id}')">Отправить специалисту</button>
     <div class="muted" style="text-align:center">После загрузки заявка вернётся на рассмотрение</div>`,
-  approved: a => `<div class="card" style="background:var(--ok);color:#fff">
-      <div class="row"><span>Одобрено</span><b style="font-size:26px">${som(a.approvedAmount)}</b></div>
-      <div class="row"><span>Срок · ставка</span><span>${a.months} мес. · ${a.rate}%</span></div>
-      <div class="row"><span>Платёж в месяц</span><span>${som(monthly(a.approvedAmount, a.rate, a.months))}</span></div></div>
-    ${a.approvedAmount < a.amount ? `<div class="card" style="background:var(--soft)">Одобрено меньше, чем вы запрашивали (${som(a.amount)}).</div>` : ''}
-    ${a.comment ? `<div class="card">💬 ${esc(a.comment)}</div>` : ''}
-    <div class="card"><b>Подписание договора кодом из SMS</b><div class="muted">Любые 4 цифры</div>
-      <input id="sign" maxlength="4" placeholder="••••" style="font-size:24px;text-align:center"></div>
-    <button class="btn orange" onclick="signContract('${a.id}')">Принять условия и подписать</button>
+  approved: a => `<div class="card good">
+      <div class="row"><span>Платёж в месяц</span><b>${som(monthly(a.approvedAmount, a.rate, a.months))}</b></div>
+      <div class="row"><span>Срок</span><b>${monthsText(a.months)}</b></div>
+      <div class="row"><span>Ставка</span><b>${String(a.rate).replace('.', ',')}%</b></div>
+      ${a.approvedAmount < a.amount ? `<div class="muted">Вы просили ${som(a.amount)}, одобрили меньше.</div>` : ''}</div>
+    ${a.comment ? `<div class="card"><div class="muted">Комментарий специалиста</div>${esc(a.comment)}</div>` : ''}
+    <div class="card"><label for="sign"><b>Код из SMS</b><span class="muted" style="display:block">Он заменяет подпись. В демо подойдут любые 4 цифры</span></label>
+      <input id="sign" class="code" maxlength="4" inputmode="numeric" placeholder="••••"></div>
+    <button class="btn orange" onclick="signContract('${a.id}')">Подписать договор</button>
     <button class="btn ghost" onclick="cancelApp('${a.id}')">Отказаться</button>`,
-  issued: () => `<div class="card">✅ Деньги выданы. Кредит появился в разделе «Кредиты».</div>
+  issued: () => `<div class="card">Кредит появился в разделе «Кредиты».</div>
     <button class="btn" onclick="App.go('loans')">Открыть кредит</button>`,
-  rejected: () => `<div class="card" style="text-align:center"><div style="font-size:40px;color:#c62828">ⓘ</div>
-    <b>К сожалению, сейчас мы не можем выдать кредит</b>
+  rejected: () => `<div class="card" ><b>Сейчас мы не можем выдать кредит</b>
     <div class="muted">Спасибо, что выбрали нас. Новую заявку можно подать через 30 дней.</div></div>
     <button class="btn ghost" onclick="App.go('support')">Есть вопросы? Поддержка</button>`,
   cancelled: () => `<div class="card">Вы отменили заявку.</div><button class="btn" onclick="App.go('apply')">Подать новую</button>`,
@@ -44,17 +46,14 @@ App.screen('status', {
     const a = Store.last();
     if (!a) return `${header('Моя заявка', '', 'home')}<div class="body"><div class="card">Заявок пока нет.
       <button class="btn orange" onclick="App.go('apply')">Подать заявку</button></div></div>`;
-    const now = stepIndex[a.status], s = STATUS[a.status];
-    return `${header('Заявка ' + a.id, `${a.product} · ${a.months} мес. · ${som(a.amount)}`, 'home')}
+    const now = stepIndex[a.status];
+    const title = { waiting: 'Заявка ждёт отправки', review: 'Заявка на рассмотрении', docs: 'Нужен ещё один документ', approved: 'Одобрено ' + som(a.approvedAmount || 0),
+      issued: 'Деньги выданы', rejected: 'В кредите отказано', cancelled: 'Заявка отменена' }[a.status];
+    return `${header(title, `${a.id ? `Заявка ${a.id}, ` : ''}${som(a.amount)} на ${monthsText(a.months)}`, 'home')}
     <div class="body">
-      <div class="card"><span class="badge ${s.cls}">${s.label}</span>
-        ${STATUS_STEPS.map((x, i) => `<div class="step"><span class="dot ${i < now ? 'done' : i === now ? 'now' : ''}"></span>
-          <div ${i > now ? 'class="muted"' : ''}>${x}</div></div>`).join('')}
-        <div class="muted" style="margin-top:8px">🔄 Статус обновляется автоматически</div>
-      </div>
+      <div class="card"><ol class="steps">${STATUS_STEPS.map((x, i) => `<li class="${i < now ? 'done' : i === now ? 'now' : ''}">${x}</li>`).join('')}</ol></div>
       ${statusBlocks[a.status](a)}
-      <div class="card row"><div><b>Бакыт Кадыров</b><div class="muted">Кредитный специалист · ${esc(a.branch)}</div></div>
-        <a class="chip" href="tel:+996708151024">📞</a></div>
+      <div class="list"><a class="line" style="text-decoration:none" href="tel:+996708151024">${icon('phone')}<span>Бакыт Кадыров<small>Ваш специалист, ${esc(a.branch)}</small></span></a></div>
     </div>`;
   },
 });

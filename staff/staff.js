@@ -6,11 +6,13 @@ const STATUS = {
   review: ['На рассмотрении', ''], docs: ['Нужны документы', ''], approved: ['Одобрена', 'ok'],
   issued: ['Выдана', 'ok'], rejected: ['Отказ', 'bad'], cancelled: ['Отменена', 'bad'],
 };
-const badge = s => `<span class="badge ${STATUS[s][1]}">${STATUS[s][0]}</span>`;
-const field = (label, value) => `<div class="row"><span class="muted">${label}</span><b>${esc(value) || '—'}</b></div>`;
-const check = (title, c) => `<div class="check">${c.ok ? '✅' : '⚠️'} <b>${title}</b><div class="muted">${esc(c.text)}</div></div>`;
-const img = (src, label) => `<div><div class="muted">${label}</div>${src ? `<img src="${esc(src)}" alt="${label}">` : '<div class="card muted">нет фото</div>'}</div>`;
+const GROUPS = { fresh: ['Новые', ['review']], client: ['Ждут клиента', ['docs', 'approved']], closed: ['Закрытые', ['issued', 'rejected', 'cancelled']] };
+const groupOf = status => Object.keys(GROUPS).find(g => GROUPS[g][1].includes(status));
+const field = (label, value) => `<div><span>${label}</span>${esc(value) || 'не указано'}</div>`;
+const check = (title, c) => `<div class="check ${c.ok ? '' : 'bad'}"><i>${c.ok ? '✓' : '!'}</i><div><b>${title}</b><br><span>${esc(c.text)}</span></div></div>`;
+const img = (src, label) => `<figure>${src ? `<img src="${esc(src)}" alt="${label}">` : '<div>Клиент не добавил</div>'}<figcaption>${label}</figcaption></figure>`;
 
+let group = 'fresh', all = [], known = null;
 let setup = false, selected = null, shown = '', queueText = '', reasons = [];
 
 function api(method, path, body, done) {
@@ -33,7 +35,7 @@ function start() {
     $('gate').hidden = !err && !!me.name;
     $('cabinet').hidden = $('who').hidden = !$('gate').hidden;
     $('gateError').textContent = err || '';
-    selected = null; shown = queueText = ''; $('queue').innerHTML = $('detail').innerHTML = '';
+    selected = known = null; group = 'fresh'; shown = queueText = ''; $('fresh').hidden = true; $('queue').innerHTML = $('detail').innerHTML = '';
     if (err) return;
     if (me.name) {
       $('name').textContent = me.name;
@@ -61,50 +63,65 @@ function enter() {
 function load() {
   if ($('cabinet').hidden) return;
   api('GET', 'apps', null, (err, apps) => {
+    $('link').textContent = err ? 'Нет связи с программой' : 'Телефоны находят этот компьютер сами';
     if (err) return;
-    if (!selected && apps.length) selected = apps[0].id;
-    const text = JSON.stringify(apps) + selected;
-    if (text === queueText) return;
-    queueText = text;
-    $('queue').innerHTML = `<h3>Заявки (${apps.length})</h3>` + (apps.map(a => `
-      <div class="card qitem ${a.id === selected ? 'sel' : ''}" data-id="${esc(a.id)}" tabindex="0">
-        <div class="row"><b>${esc(a.id)}</b>${badge(a.status)}</div>
-        <div>${esc(a.fio)}</div><div class="muted">${esc(a.product)} · ${som(a.amount)} · ${a.months} мес.</div>
-      </div>`).join('') || '<div class="card muted">Пока пусто. Заявки из приложения появятся здесь сами.</div>');
-    const now = apps.find(a => a.id === selected);
-    // Карточку перерисовываем, только если сменилась заявка или её статус: иначе пропадёт набранный комментарий
-    if (now && now.id + now.status !== shown) details(now.id);
+    // Заявки, которых не было при прошлой проверке. Открытую карточку не трогаем, только сообщаем
+    const added = known ? apps.filter(a => !known.has(a.id)) : [];
+    known = new Set(apps.map(a => a.id));
+    all = apps;
+    if (!selected && apps.length) { const first = apps.find(a => a.status === 'review') || apps[0]; selected = first.id; group = groupOf(first.status); }
+    else if (added.length) {
+      $('fresh').textContent = `Новая заявка с телефона: ${added[0].fio}, ${som(added[0].amount)}. Открыть`;
+      $('fresh').dataset.id = added[0].id; $('fresh').hidden = false;
+    }
+    draw();
   });
+}
+
+function draw() {
+  const list = all.filter(a => groupOf(a.status) === group), text = JSON.stringify(all) + selected + group;
+  if (text !== queueText) {
+    queueText = text;
+    $('tabs').innerHTML = Object.keys(GROUPS).map(g => { const n = all.filter(a => groupOf(a.status) === g).length;
+      return `<button data-g="${g}" class="${g === group ? 'on' : ''}">${GROUPS[g][0]}${n ? ' ' + n : ''}</button>`; }).join('');
+    $('queue').innerHTML = list.map(a => `<button class="q ${a.id === selected ? 'sel' : ''} ${a.status === 'review' ? 'new' : ''}" data-id="${esc(a.id)}">
+      <div><b>${esc(a.fio)}</b><span class="sum">${som(a.amount)}</span></div>
+      <div><small>${esc(a.product)}</small><small>${group === 'fresh' ? esc(a.created) : STATUS[a.status][0]}</small></div></button>`).join('')
+      || `<p class="empty">${all.length ? 'В этом разделе пусто.' : 'Заявок пока нет. Как только клиент отправит заявку с телефона, она появится здесь.'}</p>`;
+  }
+  // Карточку перерисовываем, только если сменилась заявка или её статус: иначе пропадёт набранный комментарий
+  const now = all.find(a => a.id === selected);
+  if (now && now.id + now.status !== shown) details(now.id);
 }
 
 function details(id) {
   api('GET', 'apps/' + id, null, (err, a) => {
-    if (err) return $('detail').innerHTML = `<div class="card">${esc(err)}</div>`;
+    if (err) return $('detail').innerHTML = `<p class="error">${esc(err)}</p>`;
     if (id !== selected) return;
     shown = a.id + a.status;
-    const load = Math.round(a.monthly / Math.max(1, a.income - a.expenses) * 100);
-    $('detail').innerHTML = `
-    <div class="card"><div class="row"><h2 style="margin:0">${esc(a.id)} · ${esc(a.fio)}</h2>${badge(a.status)}</div>
-      <div class="muted">Подана ${esc(a.created)} · ${esc(a.phone)}</div></div>
-    <div class="grid2">
-      <div class="card"><h3>Кредит</h3>${field('Продукт', a.product)}${field('Сумма', som(a.amount))}${field('Срок', a.months + ' мес.')}
-        ${field('Ставка', a.rate + '%')}${field('Платёж', som(a.monthly))}${field('Цель', a.purpose)}${field('Филиал', a.branch)}</div>
-      <div class="card"><h3>Клиент</h3>${field('ПИН', a.pin)}${field('Возраст', a.age)}${field('Паспорт до', a.passportTill)}
-        ${field('Адрес', a.address)}${field('Доход', a.source + ' · ' + som(a.income))}${field('Деятельность', a.activity)}
-        ${field('Расходы', som(a.expenses))}${field('Нагрузка платежа', load + '% свободного дохода')}</div>
-    </div>
-    <div class="card"><h3>Проверки (имитация)</h3>
-      ${check('Паспорт и селфи', a.checks.passport)}${check('Тундук (ГРС)', a.checks.tunduk)}${check('Кредитное бюро «Ишеним»', a.checks.bureau)}</div>
-    <div class="card"><h3>Фото</h3><div class="grid2 photos">
-      ${img(a.photos.front, 'Паспорт, лицевая')}${img(a.photos.back, 'Паспорт, обратная')}${img(a.photos.selfie, 'Селфи с паспортом')}${a.extraDoc ? img(a.extraDoc, 'Дозагруженный документ') : ''}</div></div>
-    ${['review', 'docs'].includes(a.status) ? `<div class="card"><h3>Решение</h3>
-      <label class="muted" for="appr">Одобренная сумма, сом</label><input id="appr" type="number" value="${a.amount}">
-      <label class="muted" for="cmt">Комментарий клиенту / что дозагрузить</label><input id="cmt" maxlength="500" placeholder="например: справка о доходе">
-      <label class="muted" for="reason">Причина отказа (клиент её не видит)</label><select id="reason">${reasons.map(r => `<option>${esc(r)}</option>`).join('')}</select>
-      <div class="actions"><button class="btn yes" data-do="approved">✓ Одобрить</button>
-        <button class="btn ghost" data-do="docs">📎 Запросить документы</button><button class="btn no" data-do="rejected">✕ Отказать</button></div>
-      <div id="decideError" class="error" role="alert"></div></div>` : ''}
-    <div class="card"><h3>История</h3>${a.history.map(h => `<div class="row"><span>${esc(h.note)}</span><span class="muted">${esc(h.t)}</span></div>`).join('')}</div>`;
+    const free = a.income - a.expenses - a.monthly, part = n => Math.max(0, Math.min(100, n / Math.max(1, a.income) * 100));
+    const easy = a.monthly * 2 <= a.income - a.expenses, open = ['review', 'docs'].includes(a.status);
+    $('detail').innerHTML = `<div class="cols"><div>
+      <h2 class="title">${esc(a.fio)}</h2>
+      <p class="ask">Просит ${som(a.amount)} на ${a.months} мес. ${esc(a.purpose)}</p>
+      <h3 style="margin-top:0">Хватит ли дохода</h3>
+      <div class="money"><i class="spent" style="width:${part(a.expenses)}%"></i><i class="pay" style="width:${part(a.monthly)}%"></i></div>
+      <div class="moneyKey"><div style="--c:var(--blue)">Расходы<b>${som(a.expenses)}</b></div><div style="--c:var(--orange)">Платёж по кредиту<b>${som(a.monthly)}</b></div><div style="--c:#fff">Останется<b>${som(free)}</b></div></div>
+      <p class="verdict ${easy ? 'ok' : 'bad'}">${easy ? 'Платёж меньше половины свободных денег' : 'Платёж больше половины свободных денег'}</p>
+      <h3>Проверки, имитация</h3>${check('Паспорт и селфи', a.checks.passport)}${check('Тундук', a.checks.tunduk)}${check('Кредитное бюро', a.checks.bureau)}
+      <h3>Клиент</h3><div class="facts">${field('Телефон', a.phone)}${field('ПИН', a.pin)}${field('Возраст', a.age)}${field('Паспорт действует до', a.passportTill.split('-').reverse().join('.'))}
+        ${field('Доход', som(a.income) + ', ' + a.source.toLowerCase())}${field('Чем занимается', a.activity)}${field('Адрес', a.address)}${field('Филиал', a.branch)}</div>
+      <h3>Кредит</h3><div class="facts">${field('Продукт', a.product)}${field('Ставка', String(a.rate).replace('.', ',') + '%')}${field('Номер заявки', a.id)}${field('Подана', a.created)}</div>
+      <h3>Фото</h3><div class="photos">${img(a.photos.front, 'Паспорт, лицевая')}${img(a.photos.back, 'Паспорт, обратная')}${img(a.photos.selfie, 'Селфи с паспортом')}${a.extraDoc ? img(a.extraDoc, 'Документ по запросу') : ''}</div>
+      <h3>История</h3><ul class="log">${a.history.map(h => `<li><span>${esc(h.t)}</span>${esc(h.note)}</li>`).join('')}</ul></div>
+    <div class="panel">${open ? `<h3>Решение</h3>
+      <label for="appr">Сколько одобрить, сом</label><input id="appr" type="number" value="${a.amount}">
+      <label for="cmt">Комментарий клиенту</label><input id="cmt" maxlength="500" placeholder="Например: нужна справка о доходе">
+      <button class="btn yes" data-do="approved">Одобрить</button><button class="btn" data-do="docs">Запросить документы</button>
+      <label for="reason" style="margin-top:14px">Причина отказа, клиент её не увидит</label><select id="reason">${reasons.map(r => `<option>${esc(r)}</option>`).join('')}</select>
+      <button class="btn no" data-do="rejected">Отказать</button><div id="decideError" class="error" role="alert"></div>`
+      : `<h3>${STATUS[a.status][0]}</h3><p>${{ approved: 'Ждём, когда клиент подпишет договор в приложении.', issued: 'Договор подписан, кредит выдан.', rejected: 'Причина: ' + esc(a.reason), cancelled: 'Клиент отменил заявку сам.' }[a.status]}</p>
+        ${a.approvedAmount ? `<p style="margin-top:10px">Одобрено <b>${som(a.approvedAmount)}</b></p>` : ''}`}</div></div>`;
   });
 }
 
@@ -113,13 +130,15 @@ function decide(status) {
   buttons.forEach(b => b.disabled = true);
   api('POST', `apps/${selected}/decide`, { status, amount: +$('appr').value, comment: $('cmt').value, reason: $('reason').value }, err => {
     buttons.forEach(b => b.disabled = false);
-    err ? $('decideError').textContent = err : load();
+    if (err) return $('decideError').textContent = err;
+    group = groupOf(status); load();
   });
 }
 
-const choose = el => { const q = el.closest('.qitem'); if (q) { selected = q.dataset.id; shown = ''; load(); } };
-$('queue').addEventListener('click', e => choose(e.target));
-$('queue').addEventListener('keydown', e => { if (e.key === 'Enter') choose(e.target); });
+const choose = id => { selected = id; shown = ''; group = groupOf(all.find(a => a.id === id).status); if ($('fresh').dataset.id === id) $('fresh').hidden = true; draw(); };
+$('queue').addEventListener('click', e => { const q = e.target.closest('.q'); if (q) choose(q.dataset.id); });
+$('tabs').addEventListener('click', e => { if (e.target.dataset.g) { group = e.target.dataset.g; draw(); } });
+$('fresh').addEventListener('click', () => choose($('fresh').dataset.id));
 $('detail').addEventListener('click', e => { if (e.target.dataset.do) decide(e.target.dataset.do); });
 $('enter').addEventListener('click', enter);
 $('gate').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') enter(); });

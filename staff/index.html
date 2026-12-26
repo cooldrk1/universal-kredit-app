@@ -3,28 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кабинет сотрудника</title>
-<link rel="stylesheet" href="style.css">
+<title>Заявки на кредит</title>
 <link rel="stylesheet" href="staff.css">
 </head>
-<body class="staff">
-<header class="topbar"><b>УНИВЕРСАЛ КРЕДИТ</b> · Кабинет сотрудника · учебное демо
-  <span id="who" hidden><span id="name"></span> <button class="chip" id="logout">Выйти</button></span></header>
+<body>
+<header class="top"><h1>Заявки на кредит</h1><span class="demo">Учебное демо</span>
+  <div id="who" hidden><span id="link"></span><span id="name"></span><button id="logout">Выйти</button></div></header>
+<button id="fresh" class="fresh" hidden></button>
 
 <main id="gate" class="gate" hidden>
-  <div class="card">
-    <h2 id="gateTitle"></h2>
-    <p class="muted" id="gateHint"></p>
-    <label class="muted" for="login">Логин</label><input id="login" autocomplete="username">
-    <label class="muted" for="password">Пароль</label><input id="password" type="password" autocomplete="current-password">
-    <div id="repeatBox"><label class="muted" for="repeat">Повторите пароль</label><input id="repeat" type="password" autocomplete="new-password"></div>
-    <div id="gateError" class="error" role="alert"></div>
-    <button class="btn" id="enter"></button>
-  </div>
+  <h2 id="gateTitle"></h2>
+  <p id="gateHint"></p>
+  <label for="login">Логин</label><input id="login" autocomplete="username">
+  <label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password">
+  <div id="repeatBox"><label for="repeat">Повторите пароль</label><input id="repeat" type="password" autocomplete="new-password"></div>
+  <div id="gateError" class="error" role="alert"></div>
+  <button class="btn main" id="enter"></button>
 </main>
 
 <div class="layout" id="cabinet" hidden>
-  <aside id="queue"></aside>
+  <aside><div id="tabs" class="tabs"></div><div id="queue"></div></aside>
   <section id="detail"></section>
 </div>
 <script src="staff.js"></script>

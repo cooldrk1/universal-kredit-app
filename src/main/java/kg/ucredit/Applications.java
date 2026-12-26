@@ -26,9 +26,15 @@ final class Applications {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd.MM.yyyy, HH:mm");
 
     private final Database db;
+    private Runnable onNew = () -> { };
 
     Applications(Database db) {
         this.db = db;
+    }
+
+    /** Что сделать, когда пришла новая заявка. */
+    void onNew(Runnable action) {
+        onNew = action;
     }
 
     // ---- Клиент: видит и меняет только свои заявки ----
@@ -68,7 +74,9 @@ final class Applications {
         app.addProperty("created", LocalDateTime.now().format(TIME));
         app.add("history", new JsonArray());
         note(app, "Заявка подписана кодом из SMS и отправлена");
-        return forClient(db.add(client, app));
+        JsonObject saved = forClient(db.add(client, app));
+        onNew.run();
+        return saved;
     }
 
     synchronized List<JsonObject> ofClient(String client) {
@@ -224,7 +232,7 @@ final class Applications {
         boolean seen = photos.has("front") && photos.has("selfie");
         long income = app.get("income").getAsLong(), debt = app.get("expenses").getAsLong();
         out.add("passport", check(seen, seen ? "Имитация: лицо на селфи совпадает с фото в паспорте" : "Фото паспорта и селфи не загружены, проверьте личность в филиале"));
-        out.add("tunduk", check(true, "Имитация: ФИО и ПИН подтверждены. Паспорт действителен до " + app.get("passportTill").getAsString()));
+        out.add("tunduk", check(true, "Имитация: ФИО и ПИН подтверждены. Паспорт действителен до " + LocalDate.parse(app.get("passportTill").getAsString()).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))));
         out.add("bureau", check(debt * 2 < income, "Имитация: рейтинг " + (debt * 2 < income ? "B+" : "C")));
         return out;
     }
