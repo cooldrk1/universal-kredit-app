@@ -1,7 +1,7 @@
 // Кабинет сотрудника: вход, очередь заявок, решение. Без входа сервер не отдаёт ни одной заявки.
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const som = n => Math.round(n).toLocaleString('ru-RU') + ' сом';
+const som = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0сом';
 const STATUS = {
   review: ['На рассмотрении', ''], docs: ['Нужны документы', ''], approved: ['Одобрена', 'ok'],
   issued: ['Выдана', 'ok'], rejected: ['Отказ', 'bad'], cancelled: ['Отменена', 'bad'],
@@ -101,19 +101,19 @@ function details(id) {
     shown = a.id + a.status;
     const free = a.income - a.expenses - a.monthly, part = n => Math.max(0, Math.min(100, n / Math.max(1, a.income) * 100));
     const easy = a.monthly * 2 <= a.income - a.expenses, open = ['review', 'docs'].includes(a.status);
-    $('detail').innerHTML = `<div class="cols"><div>
+    $('detail').innerHTML = `<div class="cols"><div><div class="box">
       <h2 class="title">${esc(a.fio)}</h2>
       <p class="ask">Просит ${som(a.amount)} на ${a.months} мес. ${esc(a.purpose)}</p>
-      <h3 style="margin-top:0">Хватит ли дохода</h3>
+      </div><div class="box"><h3>Хватит ли дохода</h3>
       <div class="money"><i class="spent" style="width:${part(a.expenses)}%"></i><i class="pay" style="width:${part(a.monthly)}%"></i></div>
-      <div class="moneyKey"><div style="--c:var(--blue)">Расходы<b>${som(a.expenses)}</b></div><div style="--c:var(--orange)">Платёж по кредиту<b>${som(a.monthly)}</b></div><div style="--c:#fff">Останется<b>${som(free)}</b></div></div>
+      <div class="moneyKey"><div style="--c:var(--blue)">Расходы<b>${som(a.expenses)}</b></div><div style="--c:var(--orange)">Платёж по кредиту<b>${som(a.monthly)}</b></div><div style="--c:#dde3ec">Останется<b>${som(free)}</b></div></div>
       <p class="verdict ${easy ? 'ok' : 'bad'}">${easy ? 'Платёж меньше половины свободных денег' : 'Платёж больше половины свободных денег'}</p>
-      <h3>Проверки, имитация</h3>${check('Паспорт и селфи', a.checks.passport)}${check('Тундук', a.checks.tunduk)}${check('Кредитное бюро', a.checks.bureau)}
-      <h3>Клиент</h3><div class="facts">${field('Телефон', a.phone)}${field('ПИН', a.pin)}${field('Возраст', a.age)}${field('Паспорт действует до', a.passportTill.split('-').reverse().join('.'))}
+      </div><div class="box"><h3>Проверки, имитация</h3>${check('Паспорт и селфи', a.checks.passport)}${check('Тундук', a.checks.tunduk)}${check('Кредитное бюро', a.checks.bureau)}
+      </div><div class="box"><h3>Клиент</h3><div class="facts">${field('Телефон', a.phone)}${field('ПИН', a.pin)}${field('Возраст', a.age)}${field('Паспорт действует до', a.passportTill.split('-').reverse().join('.'))}
         ${field('Доход', som(a.income) + ', ' + a.source.toLowerCase())}${field('Чем занимается', a.activity)}${field('Адрес', a.address)}${field('Филиал', a.branch)}</div>
-      <h3>Кредит</h3><div class="facts">${field('Продукт', a.product)}${field('Ставка', String(a.rate).replace('.', ',') + '%')}${field('Номер заявки', a.id)}${field('Подана', a.created)}</div>
-      <h3>Фото</h3><div class="photos">${img(a.photos.front, 'Паспорт, лицевая')}${img(a.photos.back, 'Паспорт, обратная')}${img(a.photos.selfie, 'Селфи с паспортом')}${a.extraDoc ? img(a.extraDoc, 'Документ по запросу') : ''}</div>
-      <h3>История</h3><ul class="log">${a.history.map(h => `<li><span>${esc(h.t)}</span>${esc(h.note)}</li>`).join('')}</ul></div>
+      </div><div class="box"><h3>Кредит</h3><div class="facts">${field('Продукт', a.product)}${field('Ставка', a.rate.toFixed(2).replace('.', ',') + '%')}${field('Номер заявки', a.id)}${field('Подана', a.created)}</div>
+      </div><div class="box"><h3>Фото</h3><div class="photos">${img(a.photos.front, 'Паспорт, лицевая')}${img(a.photos.back, 'Паспорт, обратная')}${img(a.photos.selfie, 'Селфи с паспортом')}${a.extraDoc ? img(a.extraDoc, 'Документ по запросу') : ''}</div>
+      </div><div class="box"><h3>История</h3><ul class="log">${a.history.map(h => `<li><span>${esc(h.t)}</span>${esc(h.note)}</li>`).join('')}</ul></div></div>
     <div class="panel">${open ? `<h3>Решение</h3>
       <label for="appr">Сколько одобрить, сом</label><input id="appr" type="number" value="${a.amount}">
       <label for="cmt">Комментарий клиенту</label><input id="cmt" maxlength="500" placeholder="Например: нужна справка о доходе">

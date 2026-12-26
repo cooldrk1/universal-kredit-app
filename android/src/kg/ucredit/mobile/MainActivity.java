@@ -51,6 +51,8 @@ public class MainActivity extends Activity {
         WebView web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
+        // Крупный шрифт телефона учитываем, но до 130 %: дальше экраны не проверялись
+        web.getSettings().setTextZoom(Math.min(web.getSettings().getTextZoom(), 130));
         web.addJavascriptInterface(new Finder(web), "Phone"); // страницы только из APK, чужие сюда не загружаются
         web.setWebViewClient(new WebViewClient() {
             @Override
