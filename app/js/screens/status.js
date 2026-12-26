@@ -51,7 +51,7 @@ App.screen('status', {
       issued: 'Деньги выданы', rejected: 'В кредите отказано', cancelled: 'Заявка отменена' }[a.status];
     return `${header(title, `${a.id ? `Заявка ${a.id}, ` : ''}${som(a.amount)} на ${monthsText(a.months)}`, 'home')}
     <div class="body">
-      <div class="card"><ol class="steps">${STATUS_STEPS.map((x, i) => `<li class="${i < now ? 'done' : i === now ? 'now' : ''}">${x}</li>`).join('')}</ol></div>
+      <div class="card"><ol class="steps">${STATUS_STEPS.map((x, i) => a.status === 'waiting' && !i ? 'Отправка заявки' : x).map((x, i) => `<li class="${i < now ? 'done' : i === now ? 'now' : ''}">${x}</li>`).join('')}</ol></div>
       ${statusBlocks[a.status](a)}
       <div class="list"><a class="line" style="text-decoration:none" href="tel:+996708151024">${icon('phone')}<span>Бакыт Кадыров<small>Ваш специалист, ${esc(a.branch)}</small></span></a></div>
     </div>`;
