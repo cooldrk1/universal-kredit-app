@@ -38,13 +38,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        getWindow().setStatusBarColor(0xFF0C2D6B);
+        getWindow().setStatusBarColor(0xFFEE7D16);
 
         TextView note = new TextView(this);
         note.setText("Учебное демо. Не вводите настоящие данные");
         note.setTextSize(12);
         note.setTextColor(0xFFFFFFFF);
-        note.setBackgroundColor(0xFF0C2D6B);
+        note.setBackgroundColor(0xFF0F3F86);
         note.setGravity(Gravity.CENTER);
         note.setPadding(8, 10, 8, 10);
 

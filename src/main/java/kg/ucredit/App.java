@@ -52,7 +52,7 @@ public class App extends Application {
         address.setPadding(new Insets(10));
         BorderPane box = new BorderPane(view);
         box.setBottom(address);
-        stage.setTitle("Универсал Кредит — кабинет сотрудника 3.0 (демо)");
+        stage.setTitle("Универсал Кредит — кабинет сотрудника 3.1 (демо)");
         stage.setScene(new Scene(box, 1100, 820));
         stage.show();
     }
