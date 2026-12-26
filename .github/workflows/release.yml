@@ -4,7 +4,7 @@ name: Windows installer
 
 on:
   push:
-    branches: [main, separate-sites]
+    branches: [main, separate-sites, v3]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -39,7 +39,7 @@ jobs:
           if ($setup.ExitCode -ne 0) { throw "Installer failed: $($setup.ExitCode)" }
           # No Java from the runner: the program must use its own
           $env:JAVA_HOME = ""; $env:PATH = "$env:SystemRoot\System32"
-          $app = Start-Process "$env:ProgramFiles\UniversalKredit\UniversalKredit.exe" -PassThru
+          $app = Start-Process "$env:ProgramFiles\UniversalKredit3\UniversalKredit3.exe" -PassThru
           Start-Sleep 20
           if ($app.HasExited) { throw "The program closed by itself: $($app.ExitCode)" }
           foreach ($url in "http://127.0.0.1:8085/index.html", "http://127.0.0.1:8086/index.html") {
@@ -50,10 +50,10 @@ jobs:
           try { Invoke-WebRequest "http://127.0.0.1:8086/api/apps" -Headers @{ "X-Staff" = "1" } -UseBasicParsing | Out-Null }
           catch { $code = [int]$_.Exception.Response.StatusCode }
           if ($code -ne 401) { throw "Applications without login: $code" }
-          $titles = (Get-Process UniversalKredit).MainWindowTitle -join ""
+          $titles = (Get-Process UniversalKredit3).MainWindowTitle -join ""
           if (-not $titles) { throw "No window" }
           "Installed and started, window: $titles"
-          Stop-Process -Name UniversalKredit
+          Stop-Process -Name UniversalKredit3
       - uses: actions/upload-artifact@v4
         with:
           name: installer

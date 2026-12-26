@@ -3,7 +3,7 @@ name: Android app
 
 on:
   push:
-    branches: [main, separate-sites]
+    branches: [main, separate-sites, v3]
     tags: ["v*"]
   workflow_dispatch:
 
